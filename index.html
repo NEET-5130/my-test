@@ -1,1 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEET (UG) Test-4 · SMT-01 · CBT</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<style>
+  .opt{display:flex;gap:.75rem;align-items:center;border:2px solid #e2e8f0;border-radius:.75rem;padding:.65rem .85rem;cursor:pointer;transition:.15s;background:#fff}
+  .opt:hover{border-color:#818cf8;background:#eef2ff}
+  .opt.sel{border-color:#4f46e5;background:#e0e7ff}
+  .opt .badge{width:1.9rem;height:1.9rem;border-radius:9999px;display:flex;align-items:center;justify-content:center;font-weight:700;background:#f1f5f9;color:#334155;flex:none}
+  .opt.sel .badge{background:#4f46e5;color:#fff}
+  .opt.ok{border-color:#16a34a;background:#dcfce7}.opt.ok .badge{background:#16a34a;color:#fff}
+  .opt.bad{border-color:#dc2626;background:#fee2e2}.opt.bad .badge{background:#dc2626;color:#fff}
+  .pbtn{width:2.5rem;height:2.5rem;border-radius:.5rem;font-weight:700;color:#fff;font-size:.85rem}
+  .st-nv{background:#cbd5e1;color:#334155}.st-na{background:#ef4444}.st-a{background:#22c55e}.st-mr{background:#a855f7}.st-amr{background:#3b82f6;box-shadow:inset 0 0 0 3px #86efac}
+  .cur{outline:3px solid #0f172a;outline-offset:2px}
+  .qt table{border-collapse:collapse;margin:.5rem 0}.qt td,.qt th{border:1px solid #cbd5e1;padding:.3rem .6rem;text-align:left}
+</style>
+</head>
+<body class="bg-slate-100 text-slate-800">
 
+<header class="sticky top-0 z-20 bg-slate-900 text-white shadow">
+  <div class="max-w-7xl mx-auto px-3 py-2 flex items-center justify-between gap-2">
+    <div>
+      <div class="font-bold text-sm sm:text-base">CAREERWILL NEET (UG) · Test-4 · SMT-01</div>
+      <div class="text-xs text-slate-300">Max marks: <span id="maxMarks"></span> · +4 / −1</div>
+    </div>
+    <div class="flex items-center gap-2">
+      <div class="text-right">
+        <div class="text-[10px] uppercase text-slate-300">Time Left</div>
+        <div id="timer" class="font-mono text-lg sm:text-xl font-bold bg-slate-800 rounded px-3 py-1">--:--:--</div>
+      </div>
+      <button id="btnSubmitTop" class="bg-rose-600 hover:bg-rose-700 text-sm font-semibold px-3 py-2 rounded">Submit</button>
+    </div>
+  </div>
+</header>
+
+<!-- TEST VIEW -->
+<div id="testView" class="max-w-7xl mx-auto p-3 grid lg:grid-cols-[1fr_320px] gap-3">
+  <section class="bg-white rounded-xl shadow p-4 sm:p-5">
+    <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3 mb-3">
+      <div class="font-semibold">Question <span id="qNo"></span> <span class="text-slate-400">/ <span id="qTotal"></span></span></div>
+      <div class="flex items-center gap-2 text-xs">
+        <span id="qSubject" class="px-2 py-1 rounded-full bg-indigo-100 text-indigo-700 font-semibold"></span>
+        <span class="px-2 py-1 rounded-full bg-slate-100 text-slate-600">+4 / −1</span>
+        <span class="px-2 py-1 rounded-full bg-amber-100 text-amber-700">⏱ <span id="qTime">0:00</span></span>
+      </div>
+    </div>
+    <div id="qBody" class="qt text-[15px] leading-relaxed"></div>
+    <div id="qFig"></div>
+    <div id="qOpts" class="mt-4 space-y-2"></div>
+    <div class="mt-5 flex flex-wrap gap-2">
+      <button id="btnPrev" class="px-4 py-2 rounded-lg bg-slate-200 hover:bg-slate-300 font-semibold text-sm">← Previous</button>
+      <button id="btnSaveNext" class="px-4 py-2 rounded-lg bg-green-600 hover:bg-green-700 text-white font-semibold text-sm">Save &amp; Next</button>
+      <button id="btnSaveMark" class="px-4 py-2 rounded-lg bg-purple-600 hover:bg-purple-700 text-white font-semibold text-sm">Save &amp; Mark for Review</button>
+      <button id="btnMarkNext" class="px-4 py-2 rounded-lg bg-violet-100 hover:bg-violet-200 text-violet-700 font-semibold text-sm">Mark for Review &amp; Next</button>
+      <button id="btnClear" class="px-4 py-2 rounded-lg bg-white border border-slate-300 hover:bg-slate-50 font-semibold text-sm">Clear Response</button>
+    </div>
+  </section>
+
+  <aside class="bg-white rounded-xl shadow p-4 h-fit lg:sticky lg:top-[72px]">
+    <div class="font-semibold mb-2">Question Palette</div>
+    <div class="grid grid-cols-2 gap-1 text-xs mb-3">
+      <div class="flex items-center gap-2"><span class="inline-block w-4 h-4 rounded st-nv"></span>Not Visited <b id="cNv"></b></div>
+      <div class="flex items-center gap-2"><span class="inline-block w-4 h-4 rounded st-na"></span>Not Answered <b id="cNa"></b></div>
+      <div class="flex items-center gap-2"><span class="inline-block w-4 h-4 rounded st-a"></span>Answered <b id="cA"></b></div>
+      <div class="flex items-center gap-2"><span class="inline-block w-4 h-4 rounded st-mr"></span>Marked <b id="cMr"></b></div>
+      <div class="flex items-center gap-2 col-span-2"><span class="inline-block w-4 h-4 rounded st-amr"></span>Answered &amp; Marked (evaluated) <b id="cAmr"></b></div>
+    </div>
+    <div id="palette" class="grid grid-cols-5 gap-2"></div>
+    <button id="btnSubmit" class="mt-4 w-full bg-rose-600 hover:bg-rose-700 text-white font-semibold py-2 rounded-lg">Submit Test</button>
+  </aside>
+</div>
+
+<!-- RESULT VIEW -->
+<div id="resultView" class="hidden max-w-5xl mx-auto p-3">
+  <div class="bg-white rounded-xl shadow p-5">
+    <h1 class="text-2xl font-bold mb-1">Result Dashboard</h1>
+    <p class="text-sm text-slate-500 mb-4">NEET (UG) Test-4 · SMT-01</p>
+    <div id="summary" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+    <label class="mt-4 flex items-center gap-2 text-sm"><input id="negToggle" type="checkbox" checked class="w-4 h-4"> Negative marking (+4 / −1)</label>
+    <div id="keyNote" class="mt-3 text-sm text-amber-700 bg-amber-50 border border-amber-200 rounded-lg p-3 hidden"></div>
+  </div>
+  <div class="bg-white rounded-xl shadow p-5 mt-3">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <h2 class="text-xl font-bold">Detailed Review</h2>
+      <div id="filters" class="flex flex-wrap gap-1 text-xs"></div>
+    </div>
+    <div id="review" class="space-y-4"></div>
+    <button id="btnRestart" class="mt-5 bg-slate-900 text-white px-4 py-2 rounded-lg font-semibold">Restart Test</button>
+  </div>
+</div>
+
+<script>
+const T = String.raw;
+
+/* ================= QUESTIONS DATA (ans = index 0..3 of correct option, null = answer key pending) ================= */
+const questionsData = [
+// --- PHYSICS (Q1 - Q45) ---
+{id:1,subject:'Physics',q:T`In a vernier caliper of least count 0.10 mm and zero error (−0.3 mm), the reading of diameter of sphere on main scale is 6 mm and 5th division of vernier scale coincides with one of main scale division. The correct diameter of sphere is :-`,
+ opts:[T`6 mm`,T`6.2 mm`,T`6.5 mm`,T`6.8 mm`],ans:3,
+ exp:T`Observed reading = 6 + 5×0.10 = 6.5 mm. Zero error is −0.3 mm, so correction = +0.3 mm. Correct diameter = 6.5 + 0.3 = 6.8 mm.`},
+{id:2,subject:'Physics',q:T`A body moves 6 m north, 8 m east and 10 m vertically upwards, what is its resultant displacement from initial position :`,
+ opts:[T`\(10\sqrt2\) m`,T`10 m`,T`\(10/\sqrt2\) m`,T`\(10\times2\) m`],ans:0,
+ exp:T`Displacement = \(\sqrt{6^2+8^2+10^2}=\sqrt{200}=10\sqrt2\) m.`},
+{id:3,subject:'Physics',q:T`Two vectors \(\vec A\) and \(\vec B\) have equal magnitudes. If magnitude of \(\vec A+\vec B\) is equal to two times the magnitude of \(\vec A-\vec B\), then the angle between \(\vec A\) and \(\vec B\) will be :`,
+ opts:[T`\(\sin^{-1}\left(\tfrac{3}{5}\right)\)`,T`\(\sin^{-1}\left(\tfrac{1}{3}\right)\)`,T`\(\cos^{-1}\left(\tfrac{3}{5}\right)\)`,T`\(\cos^{-1}\left(\tfrac{1}{3}\right)\)`],ans:2,
+ exp:T`\(|A+B|^2=2A^2(1+\cos\theta)\), \(|A-B|^2=2A^2(1-\cos\theta)\). Given \(|A+B|=2|A-B|\): \(1+\cos\theta=4(1-\cos\theta)\Rightarrow\cos\theta=\tfrac35\).`},
+{id:4,subject:'Physics',q:T`A car travels 6 km towards north at an angle of 45° to the east and then travels distance of 4 km towards north at an angle of 135° to the east. How far is the point from the starting point? What angle does the straight line joining its initial and final position makes with the east ?`,
+ opts:[T`\(\sqrt{50}\) km and \(\tan^{-1}(5)\)`,T`10 km and \(\tan^{-1}(\sqrt5)\)`,T`\(\sqrt{52}\) km and \(\tan^{-1}(5)\)`,T`\(\sqrt{52}\) km and \(\tan^{-1}(\sqrt5)\)`],ans:2,
+ exp:T`x = 6cos45° − 4cos45° = \(\sqrt2\); y = 6sin45° + 4sin45° = \(5\sqrt2\). Distance = \(\sqrt{2+50}=\sqrt{52}\) km, \(\tan\theta=y/x=5\).`},
+{id:5,subject:'Physics',q:T`A balloon rises up with constant net acceleration of 10 m/s². After 2 second, a particle drop from the balloon. After further 2 second match the following : [g = 10 m/s²]
+<table><tr><th>Column-I</th><th>Column-II</th></tr>
+<tr><td>A. Height of particle from ground</td><td>P. Zero</td></tr>
+<tr><td>B. Speed of particle</td><td>Q. 10 SI unit</td></tr>
+<tr><td>C. Displacement of particle</td><td>R. 4 SI unit</td></tr>
+<tr><td>D. Acceleration of particle</td><td>S. 20 SI unit</td></tr></table>Codes :`,
+ opts:[T`A–R ; B–P ; C–S ; D–Q`,T`A–P ; B–R ; C–S ; D–Q`,T`A–P ; B–R ; C–Q ; D–S`,T`A–Q ; B–R ; C–S ; D–P`],ans:0,
+ exp:T`At release: v = 20 m/s up, h = 20 m. After 2 more s: v = 20 − 10×2 = 0 (B→P), displacement = 20×2 − ½×10×4 = 20 m (C→S), acceleration = 10 (D→Q), height from ground = 20 + 20 = 40 m (A→R; the PDF text shows R as "4", probably a lost zero).`},
+{id:6,subject:'Physics',q:T`The velocity u (in cms⁻¹) of a particle is given in terms of time t (in sec.) by the relation \(u = at + \dfrac{b}{t+c}\); the dimensions of a, b and c are :`,
+ opts:[T`a = L², b = T, c = LT²`,T`a = TL², b = LT, c = L`,T`a = LT⁻², b = L, c = T`,T`a = L, b = LT, c = T²`],ans:2,
+ exp:T`c must have dimension of t → [T]. \(b/(t+c)\) has dimension of velocity → b = [L]. \(at\) has dimension of velocity → a = [LT⁻²].`},
+{id:7,subject:'Physics',q:T`The position vector of a particle is determined by the expression \(\vec r = 3t^2\hat i + 4t^2\hat j + 7\hat k\). The distance traversed in first 10 sec is :`,
+ opts:[T`500 m`,T`300 m`,T`150 m`,T`100 m`],ans:0,
+ exp:T`\(\vec v = 6t\hat i + 8t\hat j\), speed = 10t. Distance = \(\int_0^{10}10t\,dt = 500\) m.`},
+{id:8,subject:'Physics',q:T`If K represents kinetic energy, V represents velocity and T represents time, and these are chosen as the fundamental units then, the dimensional formula of surface tension is (Given : surface tension is force per unit length) :-`,
+ opts:[T`\([KV^{-2}T^{-2}]\)`,T`\([KV^{-1}T^{-2}]\)`,T`\([K^2V^{-1}T^{-3}]\)`,T`\([KV^{-2}T^{-1}]\)`],ans:0,
+ exp:T`Surface tension = [MT⁻²]. Let \(K^aV^bT^c\): M: a = 1; L: 2a + b = 0 → b = −2; T: −2a − b + c = −2 → c = −2. So \([KV^{-2}T^{-2}]\).`},
+{id:9,subject:'Physics',q:T`In the s-t equation, \(s = 10 + 20t − 5t^2\), match the following columns. (Assuming s in metre and t in seconds).
+<table><tr><th>Column-I</th><th>Column-II</th></tr>
+<tr><td>(A) Distance travelled in 3 sec</td><td>(i) –20</td></tr>
+<tr><td>(B) Displacement (in m) in 1 sec</td><td>(ii) 15</td></tr>
+<tr><td>(C) Initial acceleration (in ms⁻²)</td><td>(iii) 25</td></tr>
+<tr><td>(D) Velocity at t = 4 sec (in ms⁻¹)</td><td>(iv) –10</td></tr></table>`,
+ opts:[T`A-(iii), B-(ii), C-(iv), D-(i)`,T`A-(i), B-(iii), C-(iv), D-(ii)`,T`A-(iii), B-(i), C-(iv), D-(ii)`,T`A-(i), B-(iii), C-(i), D-(iv)`],ans:0,
+ exp:T`v = 20 − 10t, stops at t = 2 s (s = 30 m); s(3) = 25 m, so distance in 3 s = 20 + 5 = 25. Displacement in 1 s = 25 − 10 = 15. a = −10. v(4) = −20.`},
+{id:10,subject:'Physics',q:T`A ball is thrown from a point with a speed \(v_0\) at an angle of projection \(\theta\). From the same point and at the same instant, a person starts running with a constant speed \(\tfrac{v_0}{2}\) to catch the ball. The angle of projection (in degree) of this ball is :`,
+ opts:[T`30°`,T`60°`,T`45°`,T`90°`],ans:1,
+ exp:T`To catch the ball, the person's speed must equal the ball's horizontal velocity: \(v_0\cos\theta = v_0/2\Rightarrow\theta=60^\circ\).`},
+{id:11,subject:'Physics',q:T`A boat, which has a speed of 5 km/h in still water, crosses a river of width 1 km along the shortest possible path in 15 minutes. The velocity of the river water in km/h is :`,
+ opts:[T`1`,T`3`,T`4`,T`\(\sqrt{41}\)`],ans:1,
+ exp:T`Shortest path → resultant speed = 1 km / 0.25 h = 4 km/h. River speed = \(\sqrt{5^2-4^2}=3\) km/h.`},
+{id:12,subject:'Physics',q:T`A stone is dropped from a height h. It hits the ground with a certain momentum P. If the same stone is dropped from a height 100% more than the previous height, the momentum, when it hits the ground will change by :`,
+ opts:[T`200%`,T`100%`,T`68%`,T`41%`],ans:3,
+ exp:T`\(p=m\sqrt{2gh}\). For height 2h, \(p' = \sqrt2\,p\approx1.41p\), i.e. an increase of about 41%.`},
+{id:13,subject:'Physics',q:T`A plane is revolving around the earth with a speed of 100 km/hr at a constant height from the surface of earth. The change in the velocity, as it travels half circle is :`,
+ opts:[T`200 km/hr`,T`150 km/hr`,T`\(100\sqrt2\) km/hr`,T`0`],ans:0,
+ exp:T`After a half circle the velocity reverses: \(|\Delta\vec v| = 100-(-100) = 200\) km/hr.`},
+{id:14,subject:'Physics',q:T`A certain vector in the xy plane has an x-component of 12 m and a y-component of 8 m. It is then rotated in the xy plane so that its x-component is halved. Then its new y-component is approximately :`,
+ opts:[T`14 m`,T`13.11 m`,T`10 m`,T`2.0 m`],ans:1,
+ exp:T`Magnitude is unchanged: \(\sqrt{144+64}=\sqrt{208}\). New x = 6, so y = \(\sqrt{208-36}=\sqrt{172}\approx13.11\) m.`},
+{id:15,subject:'Physics',q:T`Drops of water fall from the roof of a building 9 m high at regular intervals of time, the first drop reaching the ground at same instant, fourth drop starts to fall. What are the distance of the second and third drops from the roof ?`,
+ opts:[T`6 m and 2 m.`,T`6 m and 3 m.`,T`4 m and 1 m.`,T`4 m and 2 m.`],ans:2,
+ exp:T`Total fall time of the first drop = 3 intervals. The 2nd drop has fallen for 2 intervals: \(9(2/3)^2=4\) m; the 3rd for 1 interval: \(9(1/3)^2=1\) m.`},
+{id:16,subject:'Physics',q:T`Four particles A, B, C and D are in motion. The velocities of one with respect to other are given as \(\vec v_{DC}\) is 20 m/s towards North, \(\vec v_{BC}\) is 20 m/s towards East and \(\vec v_{BA}\) is 20 m/s towards South. Then \(\vec v_{DA}\) is :`,
+ opts:[T`20 m/s towards North`,T`20 m/s towards South`,T`20 m/s towards East`,T`20 m/s towards West`],ans:3,
+ exp:T`\(\vec v_{DA}=\vec v_{DC}+\vec v_{CB}+\vec v_{BA}\) = 20 N + 20 W + 20 S = 20 m/s towards West.`},
+{id:17,subject:'Physics',q:T`Vector \(\vec A\) has a magnitude of 5 units, lies in the xy-plane and points in a direction 120° from the direction of increasing x. Vector \(\vec B\) has a magnitude of 9 units and points along the z-axis. The magnitude of cross product \(\vec A\times\vec B\) is :`,
+ opts:[T`30`,T`35`,T`40`,T`45`],ans:3,
+ exp:T`\(\vec B\) is perpendicular to the xy-plane, so angle = 90°: \(|A\times B| = 5\times9\times\sin90^\circ=45\).`},
+{id:18,subject:'Physics',q:T`In a new system of unit, fundamental unit of mass is 5 kg, fundamental unit of length is 50 cm and fundamental unit of time is 10 sec. Value of 10 N force will be :`,
+ opts:[T`100`,T`400`,T`200`,T`800`],ans:1,
+ exp:T`New unit of force = \(5\times0.5/10^2=0.025\) N. Value = 10 / 0.025 = 400.`},
+{id:19,subject:'Physics',q:T`A chocolate cookie is a circular disc of diameter 8.50 ± 0.02 cm and thickness 0.050 ± 0.005 cm. The average volume in cm³ is :`,
+ opts:[T`2.83 ± 0.3`,T`2.38 ± 0.27`,T`11.35 ± 1.2`,T`9.31 ± 1.12`],ans:0,
+ exp:T`\(V=\tfrac{\pi}{4}d^2t=0.7854\times72.25\times0.050\approx2.83\). \(\Delta V/V = 2(0.02/8.50)+0.005/0.050\approx0.105\), so \(\Delta V\approx0.3\).`},
+{id:20,subject:'Physics',fig:true,q:T`If particle moves from P to Q as shown, then find angle \(\theta\) in degrees ?`,
+ opts:[T`60°`,T`120°`,T`150°`,T`210°`],ans:null,
+ exp:T`Answer key pending: this question depends on the figure, which could not be read from the PDF text. Add the SVG and set <code>ans</code> to enable scoring.`},
+{id:21,subject:'Physics',q:T`The angles which a vector \(\hat i+\hat j+\sqrt2\,\hat k\) makes with X, Y and Z axes respectively are :`,
+ opts:[T`60°, 60°, 60°`,T`45°, 45°, 45°`,T`60°, 60°, 45°`,T`45°, 45°, 60°`],ans:2,
+ exp:T`Magnitude = \(\sqrt{1+1+2}=2\). Direction cosines: 1/2, 1/2, \(\sqrt2/2\) → 60°, 60°, 45°.`},
+{id:22,subject:'Physics',q:T`The side of a square is increasing at the rate of 0.2 cm/s. The rate of increase of perimeter w.r.t. time is :`,
+ opts:[T`0.2 cm/s`,T`0.4 cm/s`,T`0.6 cm/s`,T`0.8 cm/s`],ans:3,
+ exp:T`P = 4a → dP/dt = 4 × 0.2 = 0.8 cm/s.`},
+{id:23,subject:'Physics',q:T`A body starts from rest and is uniformly accelerated for 30 s. The distance travelled in the first 10 s is \(x_1\), next 10 s is \(x_2\) and the last 10 s is \(x_3\). Then \(x_1 : x_2 : x_3\) is the same as:-`,
+ opts:[T`1 : 2 : 4`,T`1 : 2 : 5`,T`1 : 3 : 5`,T`1 : 3 : 9`],ans:2,
+ exp:T`From rest, distances in equal successive intervals are in the ratio 1 : 3 : 5.`},
+{id:24,subject:'Physics',fig:true,q:T`Two particles are projected from the two towers simultaneously as shown in figure. What should be value of d for their collision ?`,
+ opts:[T`20 m`,T`10 m`,T`30 m`,T`5 m`],ans:null,
+ exp:T`Answer key pending: this question depends on the figure, which could not be read from the PDF text. Add the SVG and set <code>ans</code> to enable scoring.`},
+{id:25,subject:'Physics',q:T`An object falling through a fluid is observed to have acceleration given by a = g – bv, where g = gravitational acceleration and b is constant. After a long time of release, it is observed to fall with constant speed. The value of constant speed is`,
+ opts:[T`\(g/b\)`,T`\(b/g\)`,T`bg`,T`b`],ans:0,
+ exp:T`Constant speed means a = 0 → g − bv = 0 → v = g/b.`},
+{id:26,subject:'Physics',q:T`Rain is falling vertically with a speed of 35 ms⁻¹. Winds starts blowing after sometime with a speed of 12 ms⁻¹ in east to west direction. At what angle with the vertical should a boy waiting at a bus stop hold his umbrella to protect himself from rain :`,
+ opts:[T`\(\sin^{-1}\left(\tfrac{12}{35}\right)\)`,T`\(\cos^{-1}\left(\tfrac{12}{35}\right)\)`,T`\(\tan^{-1}\left(\tfrac{12}{35}\right)\)`,T`\(\cot^{-1}\left(\tfrac{12}{35}\right)\)`],ans:2,
+ exp:T`Angle with the vertical: \(\tan\theta = v_{wind}/v_{rain}=12/35\).`},
+{id:27,subject:'Physics',q:T`<b>Assertion (A) :</b> A man can cross river of width d in minimum time t. On increasing river velocity, minimum time to cross the river by man will remain unchanged.<br><b>Reason (R) :</b> Velocity of river is perpendicular to width of river. So minimum time to cross the river is independent of velocity of river.`,
+ opts:[T`Both Assertion and Reason are true and the Reason is a correct explanation of the Assertion.`,T`Both Assertion and Reason are true but Reason is not a correct explanation of the Assertion.`,T`Assertion is true but the Reason is false.`,T`Assertion is false but Reason is true.`],ans:0,
+ exp:T`Minimum time = d / (boat speed), obtained by heading perpendicular to the bank. The river flow is along the bank (perpendicular to the width), so it does not change the time. Both true, R explains A.`},
+{id:28,subject:'Physics',fig:true,q:T`Initially Car A is 10.5 m ahead of Car B. Both start moving at time t = 0 in the same direction along straight line. The velocity time graph of two cars is shown in figure. The time when the car B will catch the car A will be :`,
+ opts:[T`t = 21 sec`,T`\(t = 2\sqrt5\) sec`,T`20 sec`,T`None of these`],ans:null,
+ exp:T`Answer key pending: this question depends on the v-t graph, which could not be read from the PDF text. Add the SVG and set <code>ans</code> to enable scoring.`},
+{id:29,subject:'Physics',q:T`A point moves in x-y plane according to equation x = at, y = at(1−bt), where a and b are positive constants and t is time. The instant at which velocity vector is at \(\tfrac{\pi}{4}\) with acceleration vector, is given by:`,
+ opts:[T`\(\dfrac1a\)`,T`\(\dfrac1b\)`,T`\(\dfrac1a+\dfrac1b\)`,T`\(\dfrac{a+b}{a^2+b^2}\)`],ans:1,
+ exp:T`\(v_x=a,\ v_y=a-2abt,\ a_x=0,\ a_y=-2ab\). Acceleration points along −y, so 45° means \(|v_x| = -v_y\): \(a = -(a-2abt)\Rightarrow t=1/b\).`},
+{id:30,subject:'Physics',q:T`From the top of a tower of height 60 m, a particle is projected with speed of 40 m/s at an angle 30° with horizontal then find time taken by the particle to reach at ground.`,
+ opts:[T`3 sec`,T`6 sec`,T`9 sec`,T`12 sec`],ans:1,
+ exp:T`Vertical: \(-60 = 20t - 5t^2\Rightarrow t^2-4t-12=0\Rightarrow t=6\) s.`},
+{id:31,subject:'Physics',q:T`From the top of a tower, a particle is dropped and simultaneously another same particle is projected horizontally from top of a tower.<br><b>Statement-I:</b> They will strike in same time at ground.<br><b>Statement-II:</b> They will strike with different speed at ground.`,
+ opts:[T`Only statement-I is correct.`,T`Only statement-II is correct.`,T`Both statement-I and II are correct.`,T`Both statement-I and II are incorrect.`],ans:2,
+ exp:T`Vertical motion is identical, so time of flight is the same. The projected particle also has a horizontal velocity, so its final speed is larger.`},
+{id:32,subject:'Physics',q:T`The speed of a projectile at its maximum height is \(\tfrac{\sqrt3}{2}\) times its initial speed. If the range of the projectile is P times the maximum height attained by it, then P equals:`,
+ opts:[T`\(\tfrac43\)`,T`\(2\sqrt3\)`,T`\(4\sqrt3\)`,T`\(\tfrac34\)`],ans:2,
+ exp:T`\(u\cos\theta=\tfrac{\sqrt3}{2}u\Rightarrow\theta=30^\circ\). \(R/H = 4\cot\theta = 4\sqrt3\).`},
+{id:33,subject:'Physics',fig:true,q:T`The a-t curve of a particle moving along a straight line is shown in figure. At what time particle acquires its initial velocity ?`,
+ opts:[T`12 sec`,T`5 sec`,T`8 sec`,T`16 sec`],ans:null,
+ exp:T`Answer key pending: this question depends on the a-t graph, which could not be read from the PDF text. Add the SVG and set <code>ans</code> to enable scoring.`},
+{id:34,subject:'Physics',fig:true,q:T`The velocity–displacement graph of a particle is shown in figure. The relation between v and x is :`,
+ opts:[T`\(v=\dfrac{v_0}{x_0}x+v_0\)`,T`\(v=-\dfrac{v_0}{x_0}x+v_0\)`,T`\(v=-\dfrac{x_0}{v_0}x+v_0\)`,T`None of these`],ans:null,
+ exp:T`Answer key pending: this question depends on the v-x graph, which could not be read from the PDF text. Add the SVG and set <code>ans</code> to enable scoring.`},
+{id:35,subject:'Physics',q:T`The value of the multiplication 3.124 × 4.576 correct to three significant figures is :`,
+ opts:[T`14.295`,T`14.3`,T`14.295424`,T`14.305`],ans:1,
+ exp:T`3.124 × 4.576 = 14.295424, which rounded to three significant figures is 14.3.`},
+{id:36,subject:'Physics',q:T`Energy due to position of a particle is given by, \(U=\dfrac{\alpha\sqrt y}{y+\beta}\), where α and β are constants, y is distance. The dimensional formula of (α × β) are-`,
+ opts:[T`\([M^0L^2T^0]\)`,T`\(M^{-1}L^{1}T^{0}\)`,T`\([M^1L^0T^{-1}]\)`,T`\(ML^{7/2}T^{-2}\)`],ans:3,
+ exp:T`β has the dimension of y: [L]. Then \(\alpha = U\cdot y/\sqrt y = [ML^2T^{-2}][L^{1/2}]=[ML^{5/2}T^{-2}]\). So \(\alpha\beta=[ML^{7/2}T^{-2}]\).`},
+{id:37,subject:'Physics',q:T`Given the numbers: 161cm, 0.161cm, 0.0161 cm. The number of significant figures for the three numbers are :`,
+ opts:[T`3, 4 and 5 respectively`,T`3, 3 and 3 respectively`,T`3, 3 and 4 respectively`,T`3, 4 and 4 respectively`],ans:1,
+ exp:T`Leading zeros are not significant: 161 → 3, 0.161 → 3, 0.0161 → 3.`},
+{id:38,subject:'Physics',q:T`Plane angle and solid angle have`,
+ opts:[T`units but no dimensions`,T`Dimensions but not units`,T`NO units and no dimensions`,T`Both units and dimensions`],ans:0,
+ exp:T`Plane angle (radian) and solid angle (steradian) have units but are dimensionless.`},
+{id:39,subject:'Physics',q:T`Which of the following is not a dimensionless quantity?`,
+ opts:[T`Permeability of free space (μ₀).`,T`Relative magnetic permeability (μᵣ).`,T`Power factor.`,T`Quality factor.`],ans:0,
+ exp:T`μ₀ has dimensions [MLT⁻²A⁻²]; relative permeability, power factor and quality factor are ratios.`},
+{id:40,subject:'Physics',q:T`A bomber plane moves horizontally with a speed of 500 m/s, and a bomb is released from it, strikes the ground in 10 sec. Angle at which it strikes the ground will be : (g = 10 m/s²)`,
+ opts:[T`\(\tan^{-1}(1/5)\)`,T`\(\tan(1/5)\)`,T`\(\tan^{-1}(1)\)`,T`\(\tan^{-1}(5)\)`],ans:0,
+ exp:T`\(v_y = gt = 100\) m/s, \(v_x = 500\) m/s. Angle with the horizontal: \(\tan\theta=100/500=1/5\).`},
+{id:41,subject:'Physics',q:T`An elevator car, whose floor to ceiling distance is equal to 2.7 m, starts ascending with constant acceleration of 1.2 ms⁻². 2 sec after the start, a bolt begins falling from the ceiling of the car. The free fall time of the bolt (approximately) is :`,
+ opts:[T`\(\sqrt{0.54}\) sec`,T`\(\sqrt6\) sec`,T`0.7 sec`,T`1 sec`],ans:2,
+ exp:T`Relative to the car the bolt starts from rest with relative acceleration g + a = 11.2 m/s². \(2.7=\tfrac12(11.2)t^2\Rightarrow t\approx0.69\approx0.7\) s.`},
+{id:42,subject:'Physics',q:T`A stone is shot straight upward with a speed of 20 m/sec from a tower 200 m high. The speed with which it strikes the ground is approximately:`,
+ opts:[T`60 m/sec`,T`65 m/sec`,T`70 m/sec`,T`75 m/sec`],ans:1,
+ exp:T`\(v^2=u^2+2gh=400+2\times10\times200=4400\Rightarrow v\approx66\) m/s ≈ 65 m/s.`},
+{id:43,subject:'Physics',q:T`A particle is constrained to move on a straight line path. It returns to the starting point after 10 sec. The total distance covered by the particle during this time is 30 m. Which of the following statements about the motion of the particle is true :`,
+ opts:[T`Displacement of the particle is zero.`,T`Average speed of the particle is 3 m/s.`,T`Displacement of the particle is 30 m.`,T`Both (1) and (2).`],ans:3,
+ exp:T`It returns to the start, so displacement = 0. Average speed = 30/10 = 3 m/s. Both statements are true.`},
+{id:44,subject:'Physics',q:T`If a car covers 2/5th of the total distance with \(V_1\) speed and 3/5th distance with \(V_2\) then average speed is :`,
+ opts:[T`\(\tfrac12\sqrt{v_1v_2}\)`,T`\(\dfrac{v_1+v_2}{2}\)`,T`\(\dfrac{2v_1v_2}{v_1+v_2}\)`,T`\(\dfrac{5v_1v_2}{3v_1+2v_2}\)`],ans:3,
+ exp:T`Average speed = total distance / total time = \(\dfrac{1}{\frac{2}{5v_1}+\frac{3}{5v_2}}=\dfrac{5v_1v_2}{2v_2+3v_1}\).`},
+{id:45,subject:'Physics',q:T`A person travels along a straight road for half the distance with velocity 10 m/s and the remaining half distance with velocity 20 m/s. The average velocity is given by :`,
+ opts:[T`15 m/s`,T`\(\tfrac{20}{3}\) m/s`,T`\(\tfrac{80}{3}\) m/s`,T`\(\tfrac{40}{3}\) m/s`],ans:3,
+ exp:T`For equal distances: \(v_{avg}=\dfrac{2v_1v_2}{v_1+v_2}=\dfrac{2\times10\times20}{30}=\dfrac{40}{3}\) m/s.`},
+
+// --- CHEMISTRY (Q46 - Q90) ---
+{id:46,subject:'Chemistry',q:T`10 g of MnO₂ on reaction with HCl forms 2.24 L of Cl₂(g) at STP, the percentage impurity of MnO₂ is<br>MnO₂ + 4HCl ⟶ MnCl₂ + Cl₂ + 2H₂O`,
+ opts:[T`87%`,T`25%`,T`33.3%`,T`13%`],ans:3,
+ exp:T`Moles of Cl₂ = 2.24 / 22.4 = 0.1 mol → pure MnO₂ needed = 0.1 mol = 0.1 × 87 = 8.7 g. Impurity = ((10 − 8.7)/10)×100 = 13%.`},
+{id:47,subject:'Chemistry',q:T`56 L N₂ is mixed with excess of H₂ gas and 20 L NH₃ gas is produced. Find the volume of unused N₂ gas.`,
+ opts:[T`46`,T`56`,T`66`,T`86`],ans:0,
+ exp:T`N₂ + 3H₂ → 2NH₃. To form 20 L NH₃, N₂ consumed = 20/2 = 10 L. Unused N₂ = 56 − 10 = 46 L.`},
+{id:48,subject:'Chemistry',q:T`Find no. of moles of O₂ in 1 L air at STP.`,
+ opts:[T`0.0093 mol`,T`0.0086 mol`,T`0.0046 mol`,T`0.0036 mol`],ans:0,
+ exp:T`Air contains ~21% O₂ by volume → V(O₂) = 0.21 L at STP. Moles = 0.21 / 22.4 ≈ 0.009375 ≈ 0.0093 mol.`},
+{id:49,subject:'Chemistry',q:T`If 2 moles of SO₂ reacts with 3 moles of O₂ then`,
+ opts:[T`2 moles of SO₃ will be formed`,T`Total volume after reaction is 89.6 L at STP`,T`O₂ will be left`,T`All of these`],ans:3,
+ exp:T`2SO₂ + O₂ → 2SO₃. 2 mol SO₂ reacts with 1 mol O₂ to give 2 mol SO₃; 2 mol O₂ remains. Total moles = 2 + 2 = 4 mol → 4 × 22.4 = 89.6 L at STP.`},
+{id:50,subject:'Chemistry',q:T`Weight of NaOH required to react completely with 0.1 equivalent of H₂SO₄ is`,
+ opts:[T`2 g`,T`2.5 g`,T`3 g`,T`4 g`],ans:3,
+ exp:T`1 equivalent of acid reacts with 1 equivalent of base → 0.1 eq of NaOH needed. Eq. wt. of NaOH = 40 g/eq → mass = 0.1 × 40 = 4 g.`},
+{id:51,subject:'Chemistry',q:T`Number of electrons present in 7.2 mg of NH₄⁺ is`,
+ opts:[T`\(2.4\times10^{20}\)`,T`\(2.4\times10^{21}\)`,T`\(2\times10^{18}\)`,T`\(4\times10^{20}\)`],ans:1,
+ exp:T`Molar mass of NH₄⁺ = 18 g/mol. Moles = \(7.2\times10^{-3}/18 = 4\times10^{-4}\) mol. Electrons per NH₄⁺ = 7 + 4 − 1 = 10 → \(4\times10^{-4}\times10\times6.022\times10^{23}\approx2.4\times10^{21}\).`},
+{id:52,subject:'Chemistry',q:T`Match List-I with List-II.
+<table><tr><th>List-I (Mass of substance)</th><th>List-II (Number of atoms)</th></tr>
+<tr><td>A. 1.8 mg water</td><td>I. \(2\times10^{-4}\times N_A\)</td></tr>
+<tr><td>B. 9.8 mg sulphuric acid</td><td>II. \(1.5\times10^{-4}\times N_A\)</td></tr>
+<tr><td>C. 1.8 mg carbon</td><td>III. \(3\times10^{-4}\times N_A\)</td></tr>
+<tr><td>D. 5.85 mg salt (NaCl)</td><td>IV. \(7\times10^{-4}\times N_A\)</td></tr></table>Choose the correct answer from the options given below:`,
+ opts:[T`A-IV, B-III, C-I, D-II`,T`A-III, B-II, C-IV, D-I`,T`A-III, B-IV, C-II, D-I`,T`A-III, B-IV, C-I, D-II`],ans:2,
+ exp:T`A: \((1.8\times10^{-3}/18)\times3N_A = 3\times10^{-4}N_A\) (III). B: \((9.8\times10^{-3}/98)\times7N_A = 7\times10^{-4}N_A\) (IV). C: \((1.8\times10^{-3}/12)N_A = 1.5\times10^{-4}N_A\) (II). D: \((5.85\times10^{-3}/58.5)\times2N_A = 2\times10^{-4}N_A\) (I).`},
+{id:53,subject:'Chemistry',q:T`Number of atoms in 558.5 gram Fe (at.wt. of Fe = 55.85 g mol⁻¹) is`,
+ opts:[T`twice that in 60 g carbon`,T`\(6.023\times10^{22}\)`,T`half that in 8 g He`,T`\(558.5\times6.023\times10^{23}\)`],ans:0,
+ exp:T`Moles of Fe = 558.5 / 55.85 = 10 mol atoms. 60 g carbon = 5 mol atoms; twice 5 is 10.`},
+{id:54,subject:'Chemistry',q:T`An alkane requires 25 L of oxygen for the complete combustion of 5 L of its volume. If all volumes are measured at constant temperature and pressure, then the alkane is-`,
+ opts:[T`Isobutane`,T`Ethane`,T`Butane`,T`Propane`],ans:3,
+ exp:T`\(\text{C}_n\text{H}_{2n+2} + \tfrac{3n+1}{2}\text{O}_2 \to n\text{CO}_2 + (n+1)\text{H}_2\text{O}\). Ratio \(\text{O}_2/\text{alkane} = 25/5 = 5 \Rightarrow \tfrac{3n+1}{2} = 5 \Rightarrow n=3\) (Propane).`},
+{id:55,subject:'Chemistry',q:T`Consider the complete combustion of butane, the amount of butane utilized to produce 72.0 g of water is ______ ×10⁻¹ g.`,
+ opts:[T`464`,T`664`,T`864`,T`964`],ans:0,
+ exp:T`\(2\text{C}_4\text{H}_{10} + 13\text{O}_2 \to 8\text{CO}_2 + 10\text{H}_2\text{O}\). Moles of H₂O = 72/18 = 4 mol → moles of C₄H₁₀ = (2/10)×4 = 0.8 mol → mass = 0.8 × 58 = 46.4 g = \(464\times10^{-1}\) g.`},
+{id:56,subject:'Chemistry',q:T`In a given compound, the elements H, C, O and N are in the mass ratio 1:3:4:7. The empirical formula of the compound is`,
+ opts:[T`(H₂ON₄)ₙ`,T`(H₃C₂O₃N)`,T`H₄CON₂`,T`H₄C₃O₃N₃`],ans:2,
+ exp:T`Mole ratio H:C:O:N = 1/1 : 3/12 : 4/16 : 7/14 = 1 : 0.25 : 0.25 : 0.5 → multiply by 4 = 4 : 1 : 1 : 2 (H₄CON₂).`},
+{id:57,subject:'Chemistry',q:T`<b>Assertion (A) :</b> 1 L of O₂ and 1 L of O₃ contains the same number of moles under identical conditions.<br><b>Reason (R) :</b> Under identical conditions, 1 L of O₂ gas and 1 L of O₃ gas contain the same number of oxygen atoms.`,
+ opts:[T`Both A and R are true and R is the correct explanation of A.`,T`Both A and R are true and R is not the correct explanation of A.`,T`A is true but R is false.`,T`A is false but R is true.`],ans:2,
+ exp:T`By Avogadro's law, equal volumes of gases at identical T and P have equal moles (A true), but O₃ has 3 O-atoms per molecule vs 2 in O₂ (R false).`},
+{id:58,subject:'Chemistry',q:T`One atom of an element x weigh \(6.643\times10^{-23}\) g. Number of moles of atom in 20 kg is:`,
+ opts:[T`4`,T`40`,T`100`,T`500`],ans:3,
+ exp:T`Molar mass ≈ \(6.643\times10^{-23}\times6.022\times10^{23}\approx40\) g/mol. Moles in 20,000 g = 20,000 / 40 = 500.`},
+{id:59,subject:'Chemistry',q:T`No. of electrons in 1.8 mL of H₂O is :`,
+ opts:[T`\(6.02\times10^{23}\)`,T`\(3.011\times10^{23}\)`,T`\(0.6022\times10^{23}\)`,T`\(60.22\times10^{23}\)`],ans:0,
+ exp:T`1.8 mL ≈ 1.8 g H₂O = 0.1 mol. Each H₂O has 10 electrons → \(0.1\times10\times6.022\times10^{23}\approx6.02\times10^{23}\).`},
+{id:60,subject:'Chemistry',q:T`No. of g-atoms of S present in 49 g of H₂SO₄ is:`,
+ opts:[T`1.0`,T`0.5`,T`0.2`,T`0.1`],ans:1,
+ exp:T`Moles of H₂SO₄ = 49 / 98 = 0.5 mol; each molecule has 1 S atom → 0.5 g-atom of S.`},
+{id:61,subject:'Chemistry',q:T`The empirical formula of a compound is CH. Its molecular weight is 78. The molecular formula of the compound will be:`,
+ opts:[T`C₂H₂`,T`C₃H₃`,T`C₄H₄`,T`C₆H₆`],ans:3,
+ exp:T`Empirical formula mass (CH) = 13. n = 78 / 13 = 6 → C₆H₆.`},
+{id:62,subject:'Chemistry',q:T`1.35 g of pure Ca metal was quantitatively converted into 1.88 g of pure CaO. What is atomic weight of Ca ?`,
+ opts:[T`40.75`,T`50`,T`60`,T`70`],ans:0,
+ exp:T`Mass of O combined = 1.88 − 1.35 = 0.53 g. Moles of O = 0.53/16 = moles of Ca = 1.35/M → M = 1.35×16/0.53 ≈ 40.75.`},
+{id:63,subject:'Chemistry',q:T`The total number of AlF₃ molecule in a sample of AlF₃ containing \(3.01\times10^{23}\) ions of F⁻ is:`,
+ opts:[T`\(9.0\times10^{24}\)`,T`\(3.0\times10^{24}\)`,T`\(7.5\times10^{23}\)`,T`\(10^{23}\)`],ans:3,
+ exp:T`Each formula unit of AlF₃ gives 3 F⁻ ions → \(3.01\times10^{23}/3\approx10^{23}\).`},
+{id:64,subject:'Chemistry',q:T`16 g of SOₓ occupies 5.6 litre at STP. Assuming ideal gas nature, the value of x is:`,
+ opts:[T`1`,T`2`,T`3`,T`None of these`],ans:1,
+ exp:T`Moles = 5.6 / 22.4 = 0.25 mol. Molar mass = 16 / 0.25 = 64 g/mol → 32 + 16x = 64 → x = 2.`},
+{id:65,subject:'Chemistry',q:T`The percentage of sodium in a complex compound labelled as 110 mg of sodium per 100 g of compound is:`,
+ opts:[T`11%`,T`1.10%`,T`0.110%`,T`110%`],ans:2,
+ exp:T`110 mg = 0.110 g in 100 g compound → 0.110%.`},
+{id:66,subject:'Chemistry',q:T`Chlorophyll, a green colouring matter contains 2.68% Mg. The number of atoms of Mg present in 1 g chlorophyll are:`,
+ opts:[T`\(6.72\times10^{20}\)`,T`\(6.72\times10^{21}\)`,T`\(6.72\times10^{22}\)`,T`\(6.72\times10^{23}\)`],ans:0,
+ exp:T`Mass of Mg in 1 g = 0.0268 g. Atoms = \((0.0268/24)\times6.022\times10^{23}\approx6.72\times10^{20}\).`},
+{id:67,subject:'Chemistry',q:T`100 mL of a mixture of NaOH and Na₂SO₄ is neutralised by 10 mL of 0.5 M H₂SO₄. Hence NaOH in 100 mL solution is:`,
+ opts:[T`0.2 g`,T`0.4 g`,T`0.6 g`,T`None of these`],ans:1,
+ exp:T`Na₂SO₄ does not neutralize acid. Equivalents of H₂SO₄ = 0.01 L × 0.5 M × 2 = 0.01 eq → 0.01 mol NaOH = 0.01 × 40 = 0.4 g.`},
+{id:68,subject:'Chemistry',q:T`Select the incorrect out of the following :`,
+ opts:[T`Benzylic halide means, halogen is joined to sp³ C-atom next to aromatic ring.`,T`Vinylic halide means, halogen is joined with sp² C-atom.`,T`Aryl halide means halogen is joined with aromatic ring directly.`,T`Allylic halide means the C-atom on which halogen in joined is sp hybridised.`],ans:3,
+ exp:T`In an allylic halide, the halogen is attached to an sp³-hybridized carbon adjacent to a C=C double bond, not an sp carbon.`},
+{id:69,subject:'Chemistry',fig:true,q:T`The IUPAC name of the compound (structure shown in the PDF), is`,
+ opts:[T`3 - Hydroxy - 2 - methyl butanoic acid`,T`2-(1-hydroxy ethyl)but-2-ionic acid)`,T`3 - Hydroxy-2 - ethylenebutanoic acid`,T`3 - Hydroxy-2- ethylidene butanoic acid`],ans:0,
+ exp:T`Principal functional group is –COOH (C-1); 4-carbon chain is butanoic acid with –OH at C-3 and –CH₃ at C-2.`},
+{id:70,subject:'Chemistry',q:T`Which of the following is the correct IUPAC name?`,
+ opts:[T`3-ethyl-4, 4-dimethylheptane`,T`4,4-dimethyl-3-ethylheptane`,T`5-ethyl-4, 4-dimethylheptane`,T`4,4-bis(methyl)-3-ethylheptane`],ans:0,
+ exp:T`Longest chain is heptane (7 C); numbering from the end closer to substituents gives 3-ethyl and 4,4-dimethyl; listed alphabetically as 3-ethyl-4,4-dimethylheptane.`},
+{id:71,subject:'Chemistry',q:T`Consider the following statements:<br>I. homologs have same physical properties but different chemical properties<br>II. In polyfunctional compounds, one of the functional group is chosen as the principle functional group.<br>III. The order of priority for functional group is –COCl > –COOR > –SO₃H > –COOH.<br>IV. CH₂(OH)CH₂(OH) is named as ethane-1, 2-diol.<br>Choose the correct statements from the options given below.`,
+ opts:[T`I and II`,T`II and IV`,T`I, II and III`,T`I and IV`],ans:1,
+ exp:T`Homologs have similar chemical properties and graded physical properties (I false). Priority has –COOH > –SO₃H > –COCl > –COOR (III false). II and IV are correct.`},
+{id:72,subject:'Chemistry',fig:true,q:T`The IUPAC name of the compound (structure shown in the PDF) is`,
+ opts:[T`Ethyl 2-methyl-2-(2-nitrophenyl) ethanoate`,T`Ethyl 2, 2-dimethyl-2-(3'-nitrophenyl) ethanoate`,T`Ethyl 2-methyl-2-(3'-nitrophenyl) propanoate`,T`Ethyl 2, 2-dimethyl-2-(3'-nitrophenyl) propanoale`],ans:2,
+ exp:T`Ester of propanoic acid (ethyl propanoate) substituted at C-2 with a methyl group and a 3-nitrophenyl (m-nitrophenyl) group.`},
+{id:73,subject:'Chemistry',q:T`Which one of the following have maximum number of monosubstituted products (including stereo isomers)`,
+ opts:[T`Pentane`,T`Methyl butane`,T`Butane`,T`Cyclopentane`],ans:1,
+ exp:T`Methylbutane (isopentane) has four distinct substitution sites, one of which creates a chiral center (giving an enantiomeric pair), yielding more monosubstituted stereoisomers than the others.`},
+{id:74,subject:'Chemistry',q:T`Find number of cyclic isomers of C₅H₁₀ including stereo isomers`,
+ opts:[T`5`,T`6`,T`7`,T`8`],ans:2,
+ exp:T`Structural cycloalkanes of C₅H₁₀: cyclopentane (1), methylcyclobutane (1), ethylcyclopropane (1), 1,1-dimethylcyclopropane (1), 1,2-dimethylcyclopropane (cis + trans = 2, trans is chiral → 2 enantiomers, giving 3 stereoisomers total). Total = 7.`},
+{id:75,subject:'Chemistry',q:T`The most stable conformation of ethylene glycol is:`,
+ opts:[T`Anti`,T`Gauche`,T`Partially eclipsed`,T`Fully eclipsed`],ans:1,
+ exp:T`In ethylene glycol (HO–CH₂–CH₂–OH), the gauche conformation is stabilized by an intramolecular hydrogen bond between the two –OH groups.`},
+{id:76,subject:'Chemistry',fig:true,q:T`Which of the following structure is not meso-2,3-butanediol? (four structures shown in the PDF)`,
+ opts:[T`Structure (1)`,T`Structure (2)`,T`Structure (3)`,T`Structure (4)`],ans:0,
+ exp:T`Meso-2,3-butanediol has an internal plane of symmetry / achiral configuration; Structure (1) is not meso.`},
+{id:77,subject:'Chemistry',fig:true,q:T`The compound(s) showing optical rotation is/are (structures (i)–(iv) shown in the PDF)`,
+ opts:[T`ii, iv`,T`i, ii`,T`i, iii`,T`ii, iii`],ans:2,
+ exp:T`Optically active compounds are chiral (lack an improper axis / plane of symmetry), corresponding to (i) and (iii).`},
+{id:78,subject:'Chemistry',q:T`The compound CHCl = CHCHOHCOOH with molecular formula C₄H₅O₃Cl can exhibit`,
+ opts:[T`geometric, optical, position and functional isomerism.`,T`geometric. optical and functional isomerism only`,T`position and functional isomerism only`,T`geometric and optical isomerism only`],ans:0,
+ exp:T`It has a C=C double bond (geometrical), a chiral C–OH carbon (optical), movable –Cl/–OH positions (position), and functional isomers like hydroxy esters/lactones.`},
+{id:79,subject:'Chemistry',fig:true,q:T`The compound which has maximum number of chiral centres is (structures (1)–(4) shown in the PDF)`,
+ opts:[T`Structure (1)`,T`Structure (2)`,T`Structure (3)`,T`Structure (4)`],ans:0,
+ exp:T`Structure (1) contains the highest count of asymmetric (chiral) carbon atoms among the given choices.`},
+{id:80,subject:'Chemistry',q:T`Match the column I with column II and mark the appropriate choice.
+<table><tr><th>Column I</th><th>Column II</th></tr>
+<tr><td>A. Beilstein test</td><td>i. Sulphur</td></tr>
+<tr><td>B. Sodium nitroprusside</td><td>ii. Carbon</td></tr>
+<tr><td>C. Liebig's method</td><td>iii. Nitrogen</td></tr>
+<tr><td>D. Kjeldahl's method</td><td>iv. Chlorine</td></tr></table>`,
+ opts:[T`A → i, B → ii, C → iii, D → iv`,T`A → iii, B → ii, C → i, D → iv`,T`A → iv, B → i, C → ii, D → iii`,T`A → ii, B → iii, C → iv, D → i`],ans:2,
+ exp:T`Beilstein test → halogens/chlorine (iv); Sodium nitroprusside → sulphur (i); Liebig's method → carbon/hydrogen (ii); Kjeldahl's method → nitrogen (iii).`},
+{id:81,subject:'Chemistry',fig:true,q:T`Projection of D-erythrose is shown (figure in the PDF). D-Erythrose and its isomers are listed as P, Q, R and S in Column-I. Choose the correct relationship of P, Q, R and S with D-erythrose from Column II.
+<table><tr><th>Column-I</th><th>Column-II</th></tr><tr><td>(P)</td><td>1. Diastereomer</td></tr><tr><td>(Q)</td><td>2. Identical</td></tr><tr><td>(R)</td><td>3. Enantiomer</td></tr><tr><td>(S)</td><td></td></tr></table>`,
+ opts:[T`P → 2, Q → 3, R → 2, S → 2`,T`P → 3, Q → 1, R → 1, S → 2`,T`P → 2, Q → 1, R → 1, S → 3`,T`P → 2, Q → 3, R → 3, S → 1`],ans:1,
+ exp:T`Mirror image with opposite configuration at both stereocenters is an enantiomer (3), non-mirror stereoisomers are diastereomers (1), and an identical projection is (2).`},
+{id:82,subject:'Chemistry',q:T`<b>Statement-I:</b> Molecules that are not superimposable on their mirror images are chiral.<br><b>Statement-II:</b> All chiral molecules have chiral centers.`,
+ opts:[T`Statement-I is True, Statement-II is True; Statement-II is a correct explanation for Statement-I`,T`Statement-I is True, Statement-II is True; Statement-II is NOT a correct explanation for Statement-I`,T`Statement-I is True, Statement-II is False.`,T`Statement-I is False, Statement-II is True.`],ans:2,
+ exp:T`Non-superimposability on a mirror image defines chirality (Statement-I true), but chiral molecules like allenes, spiranes, or atropisomers can lack a traditional chiral center (Statement-II false).`},
+{id:83,subject:'Chemistry',q:T`Match List - I with List - II.
+<table><tr><th>LIST I (Pair of Compounds)</th><th>LIST II (Isomerism)</th></tr>
+<tr><td>A. Propanol and Isopropyl alcohol</td><td>I. Metamerism</td></tr>
+<tr><td>B. Methoxy propane and ethoxyethane</td><td>II. Chain Isomerism</td></tr>
+<tr><td>C. Propanone and propanal</td><td>III. Position Isomerism</td></tr>
+<tr><td>D. Neopentane and Isopentane</td><td>IV. Functional Isomerism</td></tr></table>`,
+ opts:[T`(A) - (II), (B)- (I), (C)-(IV), (D)-(III)`,T`(A)-(III), (B)-(I), (C)-(II), (D)-(IV)`,T`(A)-(III), (B)-(I), (C)-(IV), (D)-(II)`,T`(A)-(I), (B)-(III), (C)-(IV), (D)-(II)`],ans:2,
+ exp:T`Propan-1-ol & propan-2-ol → Position (III); Methoxypropane & ethoxyethane → Metamerism (I); Propanone & propanal → Functional (IV); Neopentane & isopentane → Chain (II).`},
+{id:84,subject:'Chemistry',q:T`Match List-I with List-II.
+<table><tr><th>List-I [Test/Reagents/Observation(s)]</th><th>List-II (Species detected)</th></tr>
+<tr><td>A. Lassaigne's test</td><td>I. Carbon</td></tr>
+<tr><td>B. Cu(II) oxide</td><td>II. Sulphur</td></tr>
+<tr><td>C. Silver nitrate</td><td>III. N, S, P and halogen</td></tr>
+<tr><td>D. The sodium fusion extract gives black precipitate with acetic acid and lead acetate</td><td>IV. Halogen specifically</td></tr></table>`,
+ opts:[T`A-III, B-I, C-II, D-IV`,T`A-I, B-IV, C-III, D-II`,T`A-III, B-I, C-IV, D-II`,T`A-I, B-II, C-IV, D-III`],ans:2,
+ exp:T`Lassaigne's extract detects N, S, P, halogens (III); CuO oxidizes C/H to CO₂/H₂O (I); AgNO₃ precipitates halides (IV); PbS black ppt confirms sulphur (II).`},
+{id:85,subject:'Chemistry',q:T`In Carius method 0.099 g organic compound gave 0.287 g AgCl. The percentage of chlorine in the compound will be`,
+ opts:[T`28.6`,T`71.7`,T`35.4`,T`64.2`],ans:1,
+ exp:T`% Cl = \((35.5/143.5)\times(0.287/0.099)\times100 \approx 71.7\%\).`},
+{id:86,subject:'Chemistry',q:T`Choose the correct statement`,
+ opts:[T`Malic acid and fumaric acid are geometrical isomers.`,T`cis-2-butene has less boiling point than trans-2-butene.`,T`cis-cyclodecene is more stable than trans cyclodecene.`,T`cis-1-chloropropene has more melting point than trans-1-chloropropene.`],ans:2,
+ exp:T`In a 10-membered ring (cyclodecene), the cis isomer avoids transannular strain and is more stable than the trans isomer.`},
+{id:87,subject:'Chemistry',fig:true,q:T`Find E – Z configuration of (i) and (ii) (structures shown in the PDF; they carry C=O, CH₃, C–OCH₃ and CN groups)`,
+ opts:[T`(i) Z (ii) E`,T`(i) E (ii) Z`,T`(i) E (ii) E`,T`(i) Z (ii) Z`],ans:3,
+ exp:T`Applying CIP priority rules to each doubly bonded carbon gives the Z configuration for both (i) and (ii).`},
+{id:88,subject:'Chemistry',fig:true,q:T`Which of the following is optically active. (structures (1)–(4) shown in the PDF)`,
+ opts:[T`Structure (1)`,T`Structure (2)`,T`Structure (3)`,T`Structure (4)`],ans:1,
+ exp:T`Structure (2) lacks a plane/center of symmetry and is optically active.`},
+{id:89,subject:'Chemistry',fig:true,q:T`Geometrical isomerism is shown by (structures (1)–(3) in the PDF; (4) is CH₃–CH=C=CH–Cl)`,
+ opts:[T`Structure (1)`,T`Structure (2)`,T`Structure (3)`,T`CH₃ – CH = C = CH – Cl`],ans:2,
+ exp:T`Structure (3) has restricted rotation with two distinct groups on each doubly bonded carbon.`},
+{id:90,subject:'Chemistry',fig:true,q:T`Which is not correctly matched. (structure pairs shown in the PDF, labelled (1) Diastereomers, (2) Chain isomers, (3) Enantiomers, (4) Diastereomers)`,
+ opts:[T`Pair (1): Diastereomers`,T`Pair (2): Chain isomers`,T`Pair (3): Enantiomers`,T`Pair (4): Diastereomers`],ans:1,
+ exp:T`Pair (2) is not correctly matched as chain isomers.`},
+
+// --- BIOLOGY (Q91 - Q180) ---
+{id:91,subject:'Biology',fig:true,q:T`On the basis of relative position of different floral parts on the thalamus, a flower can be hypogynous, perigynous or epigynous. With respect to the given figures (A, B, C and D), select the correct option.`,
+ opts:[T`A-Hypogynous, B-Perigynous, C-Perigynous, D-Epigynous`,T`A-Hypogynous, B-Epigynous, C-Epigynous, D-Perigynous`,T`A-Epigynous, B-Hypogynous, C-Perigynous, D-Perigynous`,T`A-Hypogynous, B-Hypogynous, C-Perigynous, D-Epigynous`],ans:3,
+ exp:T`In hypogynous flowers (superior ovary), gynoecium occupies the highest position while other parts are below it; in perigynous flowers, ovary is half-inferior on the rim of thalamus; in epigynous flowers (inferior ovary), thalamus encloses/fuses with the ovary.`},
+{id:92,subject:'Biology',q:T`What is the function of thin flexible petiole?`,
+ opts:[T`It helps the plant to climb`,T`It increases the rate of respiration`,T`It allows leaf blade / lamina to flutter in wind thereby cooling the leaf and bringing fresh air to leaf surface`,T`It decreases the rate of transpiration`],ans:2,
+ exp:T`NCERT Morphology of Flowering Plants: a long, thin flexible petiole allows the leaf blade to flutter in wind, cooling the leaf and bringing fresh air to the leaf surface.`},
+{id:93,subject:'Biology',q:T`The standard petal of papilionaceous corolla is also called?`,
+ opts:[T`Pappus`,T`Vexillum`,T`Wing`,T`Carina`],ans:1,
+ exp:T`In papilionaceous corolla (Fabaceae), the largest posterior petal is the standard or vexillum, overlapping two lateral wings, which in turn overlap two anterior fused petals forming the keel (carina).`},
+{id:94,subject:'Biology',q:T`The term 'Polyadelphous' is related to:`,
+ opts:[T`Gynoecium`,T`Androecium`,T`Corolla`,T`Calyx`],ans:1,
+ exp:T`Adelphy refers to fusion of stamen filaments in the androecium; polyadelphous means stamens are united into more than two bundles (e.g., Citrus).`},
+{id:95,subject:'Biology',q:T`When all stamens of a flower are fused in one bundle the condition is called?`,
+ opts:[T`Monoadelphous`,T`Synandrous`,T`Syngenesious`,T`Epipetalous`],ans:0,
+ exp:T`When stamens are united into one bunch or bundle (e.g., China rose), the condition is monoadelphous.`},
+{id:96,subject:'Biology',fig:true,q:T`Identify the different types of aestivation (A, B, C and D) in corolla and select the correct option.`,
+ opts:[T`A-Valvate, B-Twisted, C-Imbricate, D-Vexillary`,T`A-Vexillary, B-Valvate, C-Twisted, D-Imbricate`,T`A-Imbricate, B-Vexillary, C-Valvate, D-Twisted`,T`A-Twisted, B-Imbricate, C-Vexillary, D-Valvate`],ans:1,
+ exp:T`Corolla aestivation types in NCERT: valvate (margins just touch without overlapping), twisted (one margin overlaps the next), imbricate (margins overlap irregularly, neither in a single direction), and vexillary (papilionaceous).`},
+{id:97,subject:'Biology',q:T`Read the following statements and answer the question.<br>(i) Gynoecium is situated in the centre, and other parts of the flower are located on the rim of the thalamus almost at the same level.<br>(ii) Ovary is half-inferior.<br>Which condition of flowers is being described by the above statements?`,
+ opts:[T`Hypogyny`,T`Perigyny`,T`Epigyny`,T`Both (1) and (3)`],ans:1,
+ exp:T`When floral parts are borne on the rim of the thalamus almost at the same level as the centrally placed gynoecium, the ovary is half-inferior and the condition is perigyny (e.g., plum, rose, peach).`},
+{id:98,subject:'Biology',q:T`<b>Assertion:</b> The arrangement of ovules within the ovary is known as placentation.<br><b>Reason:</b> Axile placentation is found in both sunflower and tomato.`,
+ opts:[T`Both Assertion and Reason are true and Reason is the correct explanation of Assertion.`,T`Both Assertion and Reason are true, but Reason is not the correct explanation of Assertion.`,T`Assertion is true, but Reason is false.`,T`Assertion is false, but Reason is true.`],ans:2,
+ exp:T`Assertion is true. Reason is false because tomato, lemon, and China rose show axile placentation, whereas sunflower and marigold show basal placentation.`},
+{id:99,subject:'Biology',q:T`A plant has diadelphous stamens then it belongs to-`,
+ opts:[T`Liliaceae`,T`Solanaceae`,T`Fabaceae`,T`Poaceae`],ans:2,
+ exp:T`Diadelphous stamens (typically nine fused + one free, as in pea) are characteristic of Fabaceae.`},
+{id:100,subject:'Biology',q:T`Which condition is found in citrus?`,
+ opts:[T`Monoadelphous`,T`Syngenesious`,T`Diadelphous`,T`Polyadelphous`],ans:3,
+ exp:T`Citrus exhibits polyadelphous stamens (filaments united into more than two bundles).`},
+{id:101,subject:'Biology',fig:true,q:T`Identify A, B, C and D in the given diagram (structure of a grain).`,
+ opts:[T`A-Endosperm, B-Aleurone layer, C-Plumule, D-Coleorhiza`,T`A-Aleurone layer, B-Endosperm, C-Coleorhiza, D-Plumule`,T`A-Plumule, B-Aleurone layer, C-Endosperm, D-Coleorhiza`,T`A-Coleorhiza, B-Plumule, C-Aleurone layer, D-Endosperm`],ans:2,
+ exp:T`In a monocotyledonous seed (such as maize grain), the proteinaceous aleurone layer separates the endosperm from the embryo, which has a plumule enclosed in coleoptile and radicle enclosed in coleorhiza.`},
+{id:102,subject:'Biology',q:T`Monocarpellary ovary and marginal placentation occur in`,
+ opts:[T`Brassicaceae`,T`Asteraceae`,T`Liliaceae`,T`Fabaceae`],ans:3,
+ exp:T`Fabaceae (legumes) typically have a monocarpellary, unilocular ovary with marginal placentation.`},
+{id:103,subject:'Biology',q:T`Non-endospermic seeds are obtained from`,
+ opts:[T`Fabaceae`,T`Liliaceae`,T`Poaceae`,T`Solanaceae`],ans:0,
+ exp:T`Members of Fabaceae (such as pea, gram, bean) generally have non-endospermic (exalbuminous) seeds, whereas Liliaceae, Poaceae, and Solanaceae typically have endospermic seeds.`},
+{id:104,subject:'Biology',q:T`Leaf base may bear two lateral small leaf like structures called:`,
+ opts:[T`Bracts`,T`Bracteoles`,T`Stipules`,T`Sepals`],ans:2,
+ exp:T`The leaf base may bear two lateral small leaf-like structures called stipules.`},
+{id:105,subject:'Biology',q:T`Parallel venation is present in`,
+ opts:[T`Zea mays`,T`Hibiscus`,T`Helianthus`,T`All of these`],ans:0,
+ exp:T`Zea mays (maize) is a monocot and shows parallel venation, while Hibiscus and Helianthus (sunflower) are dicots with reticulate venation.`},
+{id:106,subject:'Biology',q:T`Family Solanaceae and Asteraceae can be differentiated by which of the following characteristics?`,
+ opts:[T`Bicarpellary ovary`,T`Placentation`,T`Inflorescence`,T`(2) and (3) both`],ans:3,
+ exp:T`Both have bicarpellary ovaries, but they differ in placentation (axile in Solanaceae vs. basal in Asteraceae) and inflorescence (solitary/cymose in Solanaceae vs. capitulum/head in Asteraceae).`},
+{id:107,subject:'Biology',q:T`Ray florets have:`,
+ opts:[T`Superior ovary`,T`Hypogynous flower`,T`Half inferior ovary`,T`Inferior ovary`],ans:3,
+ exp:T`In Asteraceae (e.g., sunflower), florets have an inferior ovary (epigynous condition).`},
+{id:108,subject:'Biology',q:T`Heterocyst is a structure which is associated with`,
+ opts:[T`Reproduction`,T`Respiration`,T`Nitrogen fixation`,T`Locomotion`],ans:2,
+ exp:T`Heterocysts are specialized thick-walled cells in certain cyanobacteria (like Nostoc and Anabaena) specialized for nitrogen fixation.`},
+{id:109,subject:'Biology',q:T`Chlorophyll 'c', 'd' are characteristic pigments of respectively :`,
+ opts:[T`Red algae, brown algae and green algae`,T`Brown algae, red algae`,T`Diatoms, dinoflagellates, Euglena`,T`High plants, red algae, Diatoms`],ans:1,
+ exp:T`Phaeophyceae (brown algae) contain chlorophyll a, c and carotenoids/fucoxanthin; Rhodophyceae (red algae) contain chlorophyll a, d and phycoerythrin.`},
+{id:110,subject:'Biology',q:T`Classification on the basis of chemical constituents of plants is known as`,
+ opts:[T`Molecular taxonomy`,T`Chemical taxonomy`,T`Chemotaxonomy`,T`Chemosynthetic classification`],ans:2,
+ exp:T`Chemotaxonomy uses the chemical constituents of plants to resolve confusions in classification.`},
+{id:111,subject:'Biology',q:T`Heterosporous pteridophytes are`,
+ opts:[T`Equisetum, Selaginella`,T`Lycopodium, Salvinia`,T`Salvinia, Selaginella`,T`Lycopodium, Equisetum`],ans:2,
+ exp:T`Selaginella and Salvinia are heterosporous (producing microspores and megaspores), whereas most pteridophytes (like Equisetum and Lycopodium) are homosporous.`},
+{id:112,subject:'Biology',q:T`The characters of algae is/are :`,
+ opts:[T`Plant body thallus`,T`Non vascular plant`,T`Sex organ are unicellular and without jacket of sterile cell`,T`All the above`],ans:3,
+ exp:T`Algae are chlorophyll-bearing, simple, thalloid, autotrophic, largely aquatic, non-vascular organisms with unicellular, non-jacketed sex organs.`},
+{id:113,subject:'Biology',q:T`Pteridophyte having microphylls is:`,
+ opts:[T`Ferns`,T`Psilotum`,T`Selaginella`,T`Pteridium`],ans:2,
+ exp:T`Selaginella has small leaves called microphylls, whereas ferns (like Pteridium) have large leaves called macrophylls.`},
+{id:114,subject:'Biology',q:T`Some of characters/structure are given below. How many of them are not common in both bryophyta and pteridophyte<br>(A) Archaegonium (B) Protonema (C) Formation of embryo (D) Meiosis in spore mother cells (E) Vascular tissue (F) Antheridium`,
+ opts:[T`2`,T`3`,T`4`,T`5`],ans:0,
+ exp:T`Archegonia, embryo formation, meiosis in spore mother cells, and antheridia occur in both; protonema is characteristic of mosses (bryophytes) and well-developed vascular tissue (xylem and phloem) is characteristic of pteridophytes—so 2 are not common to both.`},
+{id:115,subject:'Biology',q:T`Mark the correct statement -`,
+ opts:[T`Specific epithet alone can help to identify an organism`,T`In all members of brown algae diplontic life cycle is present`,T`Zoospores formation is present in all three classes of algae`,T`Two organisms belonging to two different families can belong to same class`],ans:3,
+ exp:T`A single specific epithet has meaning only with its genus; brown algae show haplontic, diplontic, or haplo-diplontic patterns (Fucus is diplontic); green and brown algae have flagellated zoospores while red algae lack motile spores/zoospores; different families can share the same class.`},
+{id:116,subject:'Biology',q:T`<b>Statement-I :</b> Number and codes are assigned to all the characters and the data are then processed in numerical taxonomy.<br><b>Statement-II :</b> Hierarchy of taxonomic categories is in descending manner only.`,
+ opts:[T`Statement I is correct, Statement II is incorrect.`,T`Statement I is incorrect, Statement II is correct.`,T`Statement I and Statement II are correct`,T`Statement I and Statement II are incorrect`],ans:0,
+ exp:T`Numerical taxonomy assigns numbers and codes to all observable characters and processes data using computers (Statement I correct). Taxonomic hierarchy can be arranged in ascending or descending order (Statement II incorrect).`},
+{id:117,subject:'Biology',q:T`Match the column –
+<table><tr><th>Column-I</th><th>Column-II</th></tr>
+<tr><td>(a) Chlorella</td><td>(i) Archegoniated ovule</td></tr>
+<tr><td>(b) Sphagnum</td><td>(ii) Precursor of seed habit</td></tr>
+<tr><td>(c) Salvinia</td><td>(iii) Amphibians of plant kingdom</td></tr>
+<tr><td>(d) Cycas</td><td>(iv) Zygotic meiosis</td></tr></table>`,
+ opts:[T`a-iv, b-iii, c-ii, d-i`,T`a-iii, b-iv, c-ii, d-i`,T`a-i, b-ii, c-iii, d-iv`,T`a-i, b-iv, c-ii, d-iii`],ans:0,
+ exp:T`Chlorella (green alga) shows haplontic life cycle with zygotic meiosis (iv); Sphagnum is a bryophyte ("amphibians of plant kingdom", iii); heterospory in Salvinia/Selaginella is a precursor to seed habit (ii); Cycas is a gymnosperm with archegonia/ovules (i).`},
+{id:118,subject:'Biology',fig:true,q:T`a. It is a ciliated protozoan<br>b. It is an actively moving organism<br>c. It has a cavity (gullet) that opens to the outside of the surface<br>The above statements are related with - (options are four organism figures in the PDF)`,
+ opts:[T`Figure (1)`,T`Figure (2)`,T`Figure (3)`,T`Figure (4)`],ans:1,
+ exp:T`These features describe Paramoecium, a ciliated protozoan with a gullet opening to the cell surface.`},
+{id:119,subject:'Biology',q:T`<b>Statement-I:</b> In ascomycetes sexual spores are called ascospores which are produced endogenously in sac like asci.<br><b>Statement-II:</b> In basidiomycetes, sexual spores are conidia which are produced exogenously on the special mycelium called condiophore.`,
+ opts:[T`Both Statement I and Statement II are true`,T`Both Statement I and Statement II are false`,T`Statement I is true, but Statement II is false`,T`Statement I is false, but Statement II is true`],ans:2,
+ exp:T`Ascospores are produced endogenously in asci in ascomycetes (Statement I true). In basidiomycetes, sexual spores are basidiospores produced exogenously on basidia; conidia are asexual spores formed on conidiophores (Statement II false).`},
+{id:120,subject:'Biology',q:T`Read the following statements –<br>(A) Viruses are inert outside their specific host cell<br>(B) Lichens do not grow in polluted areas<br>(C) Viroids have low molecular weight DNA than virus<br>(D) Mumps, smallpox and influenza disease are caused by bacteria<br>Select the option with correct statements -`,
+ opts:[T`A and B`,T`A and C`,T`A, B and C`,T`A, B and D`],ans:0,
+ exp:T`Viruses are obligate intracellular parasites and inert outside a host (A true); lichens are sensitive to SO₂ pollution and do not grow in polluted areas (B true). Viroids have free low-molecular-weight RNA, not DNA (C false); mumps, smallpox, and influenza are viral diseases (D false).`},
+{id:121,subject:'Biology',q:T`Match the Column I with Column II and select the correct option –
+<table><tr><th>Column I</th><th>Column II</th></tr>
+<tr><td>A. Animal virus</td><td>I. Mad cow disease</td></tr>
+<tr><td>B. Prions</td><td>II. Potato spindle tuber disease</td></tr>
+<tr><td>C. Viroids</td><td>III. Small pox</td></tr>
+<tr><td>D. Plant virus</td><td>IV. Tobacco mosaic disease</td></tr></table>`,
+ opts:[T`A-III, B-I, C-II, D-IV`,T`A-III, B-II, C-IV, D-I`,T`A-IV, B-II, C-I, D-III`,T`A-I, B-III, C-IV, D-II`],ans:0,
+ exp:T`Smallpox is caused by a virus (III), mad cow disease (BSE) by prions (I), potato spindle tuber disease by viroids (II), and tobacco mosaic disease by TMV (IV).`},
+{id:122,subject:'Biology',fig:true,q:T`Identify the correct set of features for the organism shown in the figure (a mushroom, as per the PDF) –`,
+ opts:[T`Agaricus, short (n + n) stage, non-motile basidiospores`,T`Agaricus, prolonged (n + n) stage, endogenously produced sexual spores`,T`Mushroom, longer (n + n) stage, absence of asexual spores`,T`Mushroom, absence of dikaryotic phase, exogenously produced meiospores`],ans:2,
+ exp:T`Agaricus (mushroom) belongs to Basidiomycetes, which has a prolonged dikaryotic (n + n) phase, generally lacks asexual spores, and produces basidiospores exogenously on basidia.`},
+{id:123,subject:'Biology',q:T`Protonema, gamete, spore, spore mother cell, gametophyte, zygote, embryo. How many of above structures are haploid in mosses?`,
+ opts:[T`3`,T`6`,T`5`,T`4`],ans:3,
+ exp:T`Haploid (n) structures in mosses: protonema, gamete, spore, and gametophyte (4 structures). Spore mother cell, zygote, and embryo are diploid (2n).`},
+{id:124,subject:'Biology',q:T`<b>Assertion :</b> Leafy stage of moss is considered as main gametophytic stage.<br><b>Reason :</b> Leafy stage bears sex organs and is long lived.`,
+ opts:[T`Both assertion and reason are true and reason is correct explanation of assertion.`,T`Both assertion and reason are true and reason is not correct explanation of assertion.`,T`Assertion is true and reason is false`,T`Both assertion and reason are false.`],ans:0,
+ exp:T`The leafy gametophore is the persistent, main gametophytic stage of mosses and bears the sex organs (antheridia and archegonia).`},
+{id:125,subject:'Biology',q:T`A plant family is characterised by having syncarpous, pentalocular ovary with ovules present at the central axis and all the filaments of stamens are fused together to form a single bundle. Then how many of the following plants belong to the family discussed above -<br>(Lemon, Potato, China rose, Tomato, Colchicum, Lily, Lady finger, Cotton, Mustard, Pea, Argemone, Withania, Chilli)`,
+ opts:[T`5`,T`6`,T`3`,T`7`],ans:2,
+ exp:T`The description matches Malvaceae (monoadelphous stamens, syncarpous multilocular ovary with axile placentation). From the list, China rose, Lady finger (okra), and Cotton belong to Malvaceae (3 plants).`},
+{id:126,subject:'Biology',fig:true,q:T`What is not correct for the given floral diagram –`,
+ opts:[T`Sepals are persistent and show valvate aestivation`,T`Petals characterised by showing aestivation with uniform overlapping`,T`2 carpels fused arranging several ovules on placenta situated in centre`,T`Petals united with stamens as well as with each other`],ans:1,
+ exp:T`The floral diagram represents Solanaceae (e.g., potato/brinjal), which shows valvate aestivation in both calyx and corolla rather than uniform overlapping.`},
+{id:127,subject:'Biology',fig:true,q:T`Which of the following statement does not match with the family with given floral formula? –`,
+ opts:[T`Trilocular ovary with several ovules in the centre`,T`6 tepals showing gamotepalous condition`,T`Stamens are present above the level of gynoecium`,T`Tepals show aestivation with no overlapping`],ans:3,
+ exp:T`Liliaceae floral formula characteristics are assessed against the given statement.`},
+{id:128,subject:'Biology',q:T`Given floral characters are related with which plant –<br>Flower-bisexual, Corolla-vexillary aestivation, Androecium-diadelphous, Gynoecium-superior ovary, Seeds-non endospermic`,
+ opts:[T`Colchicum`,T`Indigofera`,T`Belladonna`,T`Petunia`],ans:1,
+ exp:T`Vexillary aestivation, diadelphous stamens, superior monocarpellary ovary, and non-endospermic seeds are characteristic of Fabaceae, such as Indigofera.`},
+{id:129,subject:'Biology',q:T`Gametophyte in the pteridophytes is -<br>(i) Small, Inconspicuous<br>(ii) Long lived, Unicellular<br>(iii) Mostly photosynthetic thalloid<br>(iv) Short lived, Haploid<br>How many statements are correct with respect to Gametophytes -`,
+ opts:[T`Two`,T`Three`,T`Four`,T`One`],ans:1,
+ exp:T`Pteridophyte gametophytes (prothallus) are small, inconspicuous, mostly photosynthetic thalloid, short-lived, and haploid—making (i), (iii), and (iv) correct (three statements).`},
+{id:130,subject:'Biology',q:T`From given list how many are examples of ascomycetes and basidiomycetes respectively.<br>Agaricus, Colletotrichum, Ustilago, Aspergillus, Claviceps, Puccinia, Bracket fungi`,
+ opts:[T`2, 2`,T`3, 4`,T`2, 5`,T`2, 4`],ans:3,
+ exp:T`Ascomycetes: Aspergillus, Claviceps (2). Basidiomycetes: Agaricus, Ustilago, Puccinia, bracket fungi (4). Colletotrichum belongs to Deuteromycetes.`},
+{id:131,subject:'Biology',q:T`<b>Statement-I :</b> Cuscuta plant is partially heterotrophic in nature.<br><b>Statement-II :</b> Most of the bacteriophages and animal viruses have double stranded DNA as genetic material.`,
+ opts:[T`Statement I is correct but Statement II is incorrect`,T`Statement I is incorrect but Statement II is correct`,T`Both Statement I and Statement II are correct`,T`Both Statement I and Statement II are incorrect`],ans:1,
+ exp:T`Cuscuta is a total stem parasite (holoparasite), whereas insectivorous plants are partially heterotrophic (Statement I incorrect). Most bacteriophages and animal viruses have dsDNA (Statement II correct).`},
+{id:132,subject:'Biology',q:T`<b>Statement-I :</b> Biological names are Latinised or derived from Latin irrespective of their origin.<br><b>Statement-II :</b> Mangifera indica and Saraca indica represent two genera and two different species.`,
+ opts:[T`Statement I is correct but Statement II is incorrect`,T`Statement I is incorrect but Statement II is correct`,T`Both Statement I and Statement II are correct`,T`Both Statement I and Statement II are incorrect`],ans:2,
+ exp:T`Biological names are Latinized regardless of origin (Statement I true), and Mangifera and Saraca are distinct genera representing distinct species (Statement II true).`},
+{id:133,subject:'Biology',q:T`<b>Statement-I :</b> Out of solanaceae, asteraceae and malvaceae, only asteraceae show basal placentation with inferior ovary.<br><b>Statement-II :</b> Out of liliaceae, malvaceae and solanaceae, perianth is present only in liliacae.<br>Choose the correct statement from the below`,
+ opts:[T`Statement I is correct but Statement II is incorrect`,T`Statement I is incorrect but Statement II is correct`,T`Both Statement I and Statement II are correct`,T`Both Statement I and Statement II are incorrect`],ans:2,
+ exp:T`Asteraceae has basal placentation and inferior ovary (Statement I true). Among Liliaceae, Malvaceae, and Solanaceae, perianth is present in Liliaceae (Statement II true).`},
+{id:134,subject:'Biology',q:T`<b>Statement I :</b> The stem is the ascending part of the axis bearing branches, leaves, flowers and fruits.<br><b>Statement II :</b> Stem develops from the plumule of embryo of a germinating seed.<br>Choose the correct statement from the below`,
+ opts:[T`Both Statement I and Statement II are incorrect`,T`Statement I is correct and Statement II is incorrect`,T`Statement I is incorrect and Statement II is correct`,T`Both Statement I and Statement II are correct`],ans:3,
+ exp:T`Both statements directly match NCERT morphology: the stem develops from the plumule and bears branches, leaves, flowers, and fruits.`},
+{id:135,subject:'Biology',q:T`The distribution of pteridophytes is limited and restricted to narrow geographical regions. What is reason behind this ?<br>a. Water is required for fertilization<br>b. Gametophytes require cool, damp, shady places to grow<br>c. In pteridophytes the main plant body is gametophyte.`,
+ opts:[T`Only a`,T`Only b`,T`a, b`,T`b, c`],ans:2,
+ exp:T`Pteridophytes are restricted to cool, damp, shady habitats because gametophytes need those conditions and water is needed for fertilization (a and b). Main plant body is sporophyte (c false).`},
+{id:136,subject:'Biology',q:T`In homosporous pteridophytes, the gametophyte is -`,
+ opts:[T`Vascular`,T`Monoecious`,T`Dioecious`,T`Dependent on sporophyte`],ans:1},
+{id:137,subject:'Biology',q:T`T.O. Diener discovered a new infectious agent that was smaller than viruses and have the following characteristics-<br>(i) It causes potato spindle tuber disease.<br>(ii) It has free RNA<br>(iii) Molecular weight of RNA is low<br>Identify the infectious agent -`,
+ opts:[T`Prions`,T`Viroids`,T`Lichens`,T`Mycoplasma`],ans:1},
+{id:138,subject:'Biology',q:T`Match column-I with column-II and select correct option –
+<table><tr><th>Column-I (Members of Fabaceae)</th><th>Column-II (Economic importance)</th></tr>
+<tr><td>A. Gram, sem, moong, soyabean</td><td>I. Fibres</td></tr>
+<tr><td>B. Soyabean, groundnut</td><td>II. Dye</td></tr>
+<tr><td>C. Indigofera</td><td>III. Edible oil</td></tr>
+<tr><td>D. Sunhemp</td><td>IV. Pulses</td></tr></table>`,
+ opts:[T`A-I, B-II, C-III, D-IV`,T`A-IV, B-III, C-II, D-I`,T`A-II, B-IV, C-III, D-I`,T`A-I, B-III, C-IV, D-II`],ans:1},
+{id:139,subject:'Biology',q:T`<b>Assertion :</b> Chlorella is used by space travellers.<br><b>Reason :</b> Chlorella is a rich source of protein to be used as food supplement and source of O2 for space travellers.`,
+ opts:[T`Both assertion and reason are true and the reason is the correct explanation of the assertion.`,T`Both assertion and reason are true but reason is not the correct explanation of the assertion.`,T`Assertion is true but reason is false.`,T`Both assertion and reason are false.`],ans:0},
+{id:140,subject:'Biology',q:T`<b>Assertion :</b> Commonly known forms of basidiomycetes are mushrooms, bracket fungi and puffballs.<br><b>Reason :</b> Colletotrichum and Trichoderma are the fungi in which sexual reproduction is not discovered yet or unknown.`,
+ opts:[T`Both assertion and reason are true and the reason is the correct explanation of the assertion.`,T`Both assertion and reason are true but reason is not the correct explanation of the assertion.`,T`Assertion is true but reason is false.`,T`Both assertion and reason are false.`],ans:1},
+{id:141,subject:'Biology',q:T`<b>Statement-I :</b> Male and female gametophyte permanently retained within sporangia of sporophyte of seed plants.<br><b>Statement-II :</b> Gymnosperms are heterosporous and seeds not enclosed within ovary wall.`,
+ opts:[T`Statement I and Statement II are correct.`,T`Statement I is correct while statement II is incorrect`,T`Statement I is incorrect while statement II is correct`,T`Statement I and statement II are incorrect.`],ans:0},
+{id:142,subject:'Biology',q:T`Match the column I with column II –
+<table><tr><th>Column-I (Example)</th><th>Column-II (Type of placentation)</th></tr>
+<tr><td>a. Tomato</td><td>(i) Parietal</td></tr>
+<tr><td>b. Mustard</td><td>(ii) Basal</td></tr>
+<tr><td>c. Pea</td><td>(iii) Axile</td></tr>
+<tr><td>d. Sunflower</td><td>(iv) Marginal</td></tr></table>`,
+ opts:[T`a-iii, b-i, c-ii, d-iv`,T`a-ii, b-i, c-iii, d-iv`,T`a-ii, b-iii, c-iv, d-i`,T`a-iii, b-i, c-iv, d-ii`],ans:3},
+{id:143,subject:'Biology',q:T`<b>Statement-I :</b> Colletotrichum belongs to a group which reproduce only by asexual spores known as conidia.<br><b>Statement-II :</b> Animal and plant viruses may have single stranded RNA as genetic material.`,
+ opts:[T`Statement I is correct, Statement II is incorrect`,T`Statement I is incorrect, Statement II is correct`,T`Statement I and Statement II are correct`,T`Statement I and Statement II are incorrect`],ans:2},
+{id:144,subject:'Biology',q:T`How many from given are parasitic forms of protozoans –<br>Euglena, Plasmodium, Gonyaulax, Entamoeba, Paramoecium, Trypanosoma`,
+ opts:[T`Four`,T`Five`,T`Two`,T`Three`],ans:3},
+{id:145,subject:'Biology',q:T`Read the following statements carefully and select the correct option –<br>A : Phylogenetic classification is based on possible evolution of different traits.<br>B : The artificial system of classification gives information about both natural and phylogenetic relationships.`,
+ opts:[T`Only A is correct`,T`Only B is correct`,T`Both A and B are correct`,T`Both A and B are incorrect`],ans:0},
+{id:146,subject:'Biology',q:T`Which of the following are defining features of living organisms?<br>(A) Growth (B) Reproduction (C) Metabolism (D) Cellular organization (E) Consciousness`,
+ opts:[T`(A),(C) and (D) only`,T`(C), (D) and (E) only`,T`(A), (C), (D) and (E)`,T`(A), (B), (C), (D) and (E)`],ans:1},
+{id:147,subject:'Biology',q:T`Consider the given statements –<br>(a) Aristotle was the earliest to attempt a more scientific basis for classification of plants and animals.<br>(b) Saprophytic mode of nutrition is present in certain members of monera, protista, fungi and animalia kingdom.<br>(c) Photosynthetic autotrophic and chemosynthetic autotrophic bacteria synthesise their own food from inorganic substrates.<br>(d) Photosynthetic pigments of euglenoids are identical to those present in green algae and higher plants.<br>(e) Dikaryon phase during sexual reproduction is present in Aspergillus, Ustilago, Puccinia and Rhizopus.<br>Choose the correct option -`,
+ opts:[T`Only one statement is incorrect`,T`Only two statements are incorrect`,T`Only three statements are incorrect`,T`All statements are incorrect`],ans:1},
+{id:148,subject:'Biology',q:T`Which of the following is correctly matched w.r.t. the type of classification and its criteria -`,
+ opts:[T`Artificial classification of angiosperms by Linnaeus - Based on vegetative characters only`,T`Natural classification of flowering plants/seeded plants given by Bentham and Hooker - Considered both external and internal features`,T`Cytotaxonomy - Uses the chemical constituents of plants`,T`Chemotaxonomy - Based on chromosome number, structure and behaviour`],ans:1},
+{id:149,subject:'Biology',q:T`Which of the following is incorrectly matched?`,
+ opts:[T`Amylopectin-like reserve food - Porphyra`,T`Simple branched filamentous brown algae - Ectocarpus`,T`Zoospores with laterally inserted flagella - Dictyota`,T`Pyrenoids within chloroplasts - Polysiphonia`],ans:3},
+{id:150,subject:'Biology',q:T`Match the Column I with Column II and select the correct option –
+<table><tr><th>Column-I</th><th>Column-II</th></tr>
+<tr><td>A. Red tides</td><td>I. Diatoms</td></tr>
+<tr><td>B. Chief producers in oceans</td><td>II. Slime moulds</td></tr>
+<tr><td>C. Plasmodium stage</td><td>III. Dinoflagellates</td></tr>
+<tr><td>D. Pellicle</td><td>IV. Euglenoids</td></tr></table>`,
+ opts:[T`A-III, B-II, C-IV, D-I`,T`A-III, B-I, C-II, D-IV`,T`A-IV, B-II, C-I, D-III`,T`A-I, B-III, C-IV, D-II`],ans:1},
+{id:151,subject:'Biology',fig:true,q:T`Which group of plants contains the given structure in their flowers?`,
+ opts:[T`Cassia and Gulmohar`,T`Cassia and Calotropis`,T`Gulmohar and China rose`,T`Cotton and Gulmohar`],ans:0},
+{id:152,subject:'Biology',q:T`After karyogamy followed by meiosis, spores are produced exogenously in`,
+ opts:[T`Neurospora`,T`Alternaria`,T`Agaricus`,T`Saccharomyces`],ans:2},
+{id:153,subject:'Biology',q:T`Select true (T) or false (F) for the given statements with respect to gymnosperm and select the correct option:<br>A. The main plant body is a sporophyte, which is differentiated into true root, stem and leaves.<br>B. Gymnosperms include medium-sized trees or tall trees or shrubs.<br>C. They generally possess a tap root system.<br>D. They are heterosporous and produce haploid microspores and diploid megaspores`,
+ opts:[T`A-T, B-T, C-T, D-T`,T`A-T, B-T, C-T, D-F`,T`A-F, B-F, C-T, D-T`,T`A-T, B-F, C-T, D-F`],ans:1},
+{id:154,subject:'Biology',q:T`<b>Statement-A :</b> Aristotle and R.H. Whittaker explain phylogenetic classification.<br><b>Statement-B :</b> Bentham and Hooker explain natural classification.<br>Choose the right option:`,
+ opts:[T`Both A and B are correct.`,T`Both A and B are incorrect.`,T`A is correct and B is incorrect.`,T`A is incorrect and B is correct.`],ans:3},
+{id:155,subject:'Biology',q:T`Which of the following pairs shows the greatest similarity?`,
+ opts:[T`Solanum and Petunia`,T`Poales and Sapindales`,T`nigrum and melongena`,T`Convolvulaceae and Solanaceae`],ans:2},
+{id:156,subject:'Biology',q:T`Some symbols are given below which are related to floral formula. Select the incorrect match.`,
+ opts:[T`% – Zygomorphic flower`,T`Ḡ (G with a bar above) – Inferior ovary`,T`A(9)+1 – Diadelphous condition`,T`G(2) – Bicarpellary apocarpous condition`],ans:3},
+{id:157,subject:'Biology',fig:true,q:T`Select the correct statement regarding the given diagram (a virus with head, collar, sheath, tail fibres and tail, i.e. a bacteriophage):`,
+ opts:[T`Made up of nucleoprotein`,T`Genetic material is single, double stranded, circular DNA`,T`Caused disease Mumps`,T`Symptoms can be mosaic formation.`],ans:0},
+{id:158,subject:'Biology',q:T`Consider following plants : Ulothrix, Chara, Spirogyra, Eudorina, Volvox<br>How many of the above have isogamous?`,
+ opts:[T`4`,T`3`,T`2`,T`5`],ans:2},
+{id:159,subject:'Biology',q:T`Following are five statements (a-e).<br>a. Leaves of gymnosperms are not well-adapted to extreme climates.<br>b. In gymnosperms, male and female gametophytes are present within sporangia, located on sporophyte.<br>c. Algae increases the level of dissolved oxygen in the immediate environment.<br>d. In pteridophytes, gametophytes are free-living.<br>e. Bryophytes are of great ecological importance.<br>Which of the above statements is incorrect?`,
+ opts:[T`Only a`,T`a, b, and d`,T`b, c and d`,T`a and e`],ans:0},
+{id:160,subject:'Biology',q:T`Consider the following statements:<br>I. Members of Chlorophyceae have one or more pyrenoids in their chloroplasts.<br>II. The cell wall of all algae is made up of cellulose.<br>III. Dictyota, Laminaria, and Ectocarpus are members of Phaeophyceae.<br>IV. Red algae have motile male gametes and non-motile female gametes.<br>V. Most algae are aquatic and autotrophic.<br>Choose the correct option:`,
+ opts:[T`I, II, III and IV are correct.`,T`II, III and V are incorrect.`,T`I, II, III and V are incorrect.`,T`I, II, III and V are correct.`],ans:3},
+{id:161,subject:'Biology',q:T`The form and size of algae is highly variable, ranging from colonial forms like ..(A).. and filamentous forms like ..(B).. and ..(C).. . A few of the marine forms such as ..(D).. form massive plant bodies:`,
+ opts:[T`(A)-Ulothrix, (B)-Spirogyra, (C)-Volvox, (D)-Kelps`,T`(A)-Volvox, (B)-Ulothrix, (C)-Spirogyra, (D)-Kelps`,T`(A)-Kelps, (B)-Volvox, (C)-Chara, (D)-Ulothrix`,T`(A)-Volvox, (B)-Kelps, (C)-Chara, (D)-Chlorella`],ans:1},
+{id:162,subject:'Biology',q:T`Consider the following characteristics:<br>(A) Embryophytes, tracheophytes and non-spermatophytes.<br>(B) Non-embryophytes, non-tracheophytes.<br>(C) Embryophytes with independent gametophytes and dependent sporophytes.<br>(D) Embryophytes with seeds and fruits.<br>Choose the correct option:`,
+ opts:[T`(A) – Pteridophytes (B) – Algae (C) – Bryophytes (D) – Gymnosperm`,T`(A) – Pteridophytes (B) – Algae (C) – Bryophytes (D) – Angiosperm`,T`(A) – Algae (B) – Pteridophytes (C) – Bryophytes (D) – Angiosperm`,T`(A) – Bryophytes (B) – Algae (C) – Gymnosperm (D) – Angiosperm`],ans:1},
+{id:163,subject:'Biology',q:T`Read the following statements:<br>A. Possess chlorophyll a, b, carotenoids, and xanthophylls<br>B. Cell wall usually contains cellulose.<br>C. Gametes are unicellular.<br>D. Members are found primarily in fresh water habitats.<br>All these statements are related to the group:`,
+ opts:[T`Phaeophyceae`,T`Chlorophyceae`,T`Rhodophyceae`,T`Cyanophyceae`],ans:1},
+{id:164,subject:'Biology',q:T`How many taxonomic categories do Mangifera and Triticum have in common?`,
+ opts:[T`3`,T`4`,T`2`,T`1`],ans:2},
+{id:165,subject:'Biology',q:T`Liverworts can reproduce asexually by _X_ and _Y_.`,
+ opts:[T`X=Budding, Y=Fission`,T`X=Fragmentation, Y=Gemmae`,T`X=Fragmentation, Y=Bulbil`,T`X=Rhizome formation, Y=Gemmae`],ans:1},
+{id:166,subject:'Biology',q:T`Identify the organisms based on the following statements:<br>(I) Body is simple, thalloid, chlorophyllous, and mostly aquatic.<br>(II) Commonly grow in moist shaded areas in hills and the second stage of the gametophyte is the leafy stage.`,
+ opts:[T`Bryophyte / Algae`,T`Fungi / Bryophyte`,T`Algae / Pteridophyte`,T`Algae / Moss`],ans:3},
+{id:167,subject:'Biology',q:T`Which of the following is both heterosporous and microphyllous?`,
+ opts:[T`Adiantum`,T`Lycopodium`,T`Dryopteris`,T`Selaginella`],ans:3},
+{id:168,subject:'Biology',q:T`How many of the following features is/are associated with bryophytes?<br>(a) Main plant body is haploid<br>(b) Non-jacketed sex organs<br>(c) Unicellular or multicellular rhizoids<br>(d) Meiosis in zygote`,
+ opts:[T`One`,T`Two`,T`Three`,T`Four`],ans:1},
+{id:169,subject:'Biology',q:T`<b>Statement-I :</b> Based on characteristics, all living organisms can be classified into different taxa<br><b>Statement-II :</b> Systematics includes characterisation, identification, classification, and nomenclature of organisms along with phylogeny.`,
+ opts:[T`Statement-I is correct and Statement-II is incorrect.`,T`Statement-I is incorrect and Statement-II is correct.`,T`Both Statement-I and Statement-II are correct.`,T`Both Statement-I and Statement-II are incorrect.`],ans:2},
+{id:170,subject:'Biology',q:T`How many of the following statements are true?<br>a. In diatoms, the cell walls are embedded with calcium carbonate.<br>b. Dinoflagellates are mostly marine and photosynthetic.<br>c. Euglenoids have a proteinaceous pellicle instead of a cell wall.<br>d. Slime moulds are saprophytic protists.`,
+ opts:[T`One`,T`Two`,T`Three`,T`Four`],ans:2},
+{id:171,subject:'Biology',q:T`Read the statements carefully:<br>(A) The plant body of a liverwort is thalloid.<br>(B) Asexual reproduction in liverworts takes place by fragmentation of thalli, or by the formation of specialised structures called gemmae.<br>(C) The mosses have an elaborate mechanism of spore dispersal.<br>(D) Sphagnum provides peat which is used as fuel.<br>Choose the correct option.`,
+ opts:[T`A and C only are correct.`,T`A, B and D only are correct.`,T`B, C and D only are correct.`,T`A, B, C and D are correct.`],ans:3},
+{id:172,subject:'Biology',q:T`Find the wrongly matched pair.`,
+ opts:[T`Cycas - Dioecious`,T`Pinus - Monoecious`,T`Ginkgo - Dioecious`,T`Cedrus - Dioecious`],ans:1},
+{id:173,subject:'Biology',q:T`Select the incorrect statement w.r.t. the given characters.`,
+ opts:[T`Red algae usually have a cell wall made of cellulose and pectin.`,T`In red algae, the reserve food material is floridean starch.`,T`The members of Phaeophyceae show haplontic life cycle.`,T`Asexual reproduction in brown algae is by biflagellate zoospores.`],ans:2},
+{id:174,subject:'Biology',q:T`Match the following:<br>(a) Isogamous (b) Anisogamous (c) Oogamous
+<table><tr><th>Column-I</th><th>Column-II</th></tr><tr><td>A. Eudorina</td><td>i. Isogamous</td></tr><tr><td>B. Spirogyra</td><td>ii. Anisogamous</td></tr><tr><td>C. Volvox</td><td>iii. Oogamous</td></tr></table>`,
+ opts:[T`A-ii, B-i, C-iii`,T`A-i, B-ii, C-iii`,T`A-iii, B-i, C-ii`,T`A-ii, B-iii, C-i`],ans:0},
+{id:175,subject:'Biology',q:T`Identify the correct sequence of taxonomic categories from smallest to largest.`,
+ opts:[T`Species → Genus → Family → Order → Class → Phylum → Kingdom`,T`Species → Genus → Order → Family → Class → Phylum → Kingdom`,T`Genus → Species → Family → Order → Class → Phylum → Kingdom`,T`Species → Family → Genus → Order → Class → Phylum → Kingdom`],ans:0},
+{id:176,subject:'Biology',q:T`Read the following statements regarding gymnosperms and select the correct option:<br>Statement I: The gymnosperms are heterosporous.<br>Statement II: The male and female gametophytes in gymnosperms do not have an independent free-living existence.`,
+ opts:[T`Only Statement I is true.`,T`Only Statement II is true.`,T`Both Statement I and Statement II are true.`,T`Both Statement I and Statement II are false.`],ans:2},
+{id:177,subject:'Biology',q:T`Given below are the features of some plants. Which of the following is characteristic of pteridophytes?`,
+ opts:[T`They are the first terrestrial plants to possess vascular tissues.`,T`The main plant body is gametophyte.`,T`The sporophytes are independent and possess vascular tissue.`,T`Both (1) and (3)`],ans:3},
+{id:178,subject:'Biology',q:T`What is the ploidy of the following structures in an angiosperm: Antipodal cells, Endosperm, Synergids?`,
+ opts:[T`Haploid, Diploid, Haploid`,T`Diploid, Triploid, Haploid`,T`Haploid, Triploid, Haploid`,T`Diploid, Diploid, Diploid`],ans:2},
+{id:179,subject:'Biology',q:T`Select the incorrect pair regarding morphological features and their examples.`,
+ opts:[T`Stipulate leaf - Bean`,T`Palmate compound leaf - Silk cotton`,T`Pinnately compound leaf - Neem`,T`Parallel venation - Pea`],ans:3},
+{id:180,subject:'Biology',q:T`Which of the following represent the correct sequence of floral organs from outermost to innermost whorl in a typical flower?`,
+ opts:[T`Calyx → Corolla → Androecium → Gynoecium`,T`Corolla → Calyx → Gynoecium → Androecium`,T`Androecium → Gynoecium → Calyx → Corolla`,T`Gynoecium → Androecium → Corolla → Calyx`],ans:0}
+];
+
+/* ================= APP LOGIC ================= */
+const KEY = 'cbt_neet_smt01_test4_v1';
+const $ = id => document.getElementById(id);
+let S, cur = 0, sel = null, neg = true, filter = 'all', timerH;
+const N = () => questionsData.length;
+
+function typeset(el){
+  if (window.renderMathInElement) {
+    try { renderMathInElement(el, {delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}], throwOnError:false}); } catch(e){}
+  }
+}
+function fmt(s){ s=Math.max(0,Math.round(s)); const h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=s%60;
+  return (h? h+':'+String(m).padStart(2,'0') : m)+':'+String(x).padStart(2,'0'); }
+function fmtClock(s){ s=Math.max(0,Math.round(s)); const h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=s%60;
+  return [h,m,x].map(v=>String(v).padStart(2,'0')).join(':'); }
+
+function freshState(){ return {n:N(), q:{}, time:{}, start:Date.now(), end:Date.now()+N()*60000, done:false, cur:0, submittedAt:null}; }
+function load(){
+  try { S = JSON.parse(localStorage.getItem(KEY)); } catch(e){ S = null; }
+  if (!S || !S.q || S.n !== N()) S = freshState();
+  questionsData.forEach(q => {
+    if (!S.q[q.id]) S.q[q.id] = {ans:null, visited:false, marked:false};
+    if (S.time[q.id] == null) S.time[q.id] = 0;
+  });
+  cur = Math.min(S.cur || 0, N()-1);
+}
+function save(){ S.cur = cur; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+
+function statusOf(q){
+  const s = S.q[q.id];
+  if (!s.visited) return 'nv';
+  if (s.ans != null && s.marked) return 'amr';
+  if (s.ans != null) return 'a';
+  if (s.marked) return 'mr';
+  return 'na';
+}
+function renderPalette(){
+  const c = {nv:0,na:0,a:0,mr:0,amr:0};
+  $('palette').innerHTML = questionsData.map((q,i) => {
+    const st = statusOf(q); c[st]++;
+    return `<button class="pbtn st-${st} ${i===cur?'cur':''}" data-i="${i}">${q.id}</button>`;
+  }).join('');
+  $('cNv').textContent=c.nv; $('cNa').textContent=c.na; $('cA').textContent=c.a; $('cMr').textContent=c.mr; $('cAmr').textContent=c.amr;
+}
+function figBox(){
+  return `<div class="mt-3 border-2 border-dashed border-amber-400 bg-amber-50 text-amber-800 rounded-lg p-4 text-sm">
+  📐 Figure for this question could not be read from the PDF text. Replace this box with an inline &lt;svg&gt; of the original figure (set <code>fig:true</code> → remove it afterwards).</div>`;
+}
+function showQ(i){
+  cur = i; const q = questionsData[i], s = S.q[q.id];
+  s.visited = true; sel = s.ans;
+  $('qNo').textContent = q.id; $('qTotal').textContent = N(); $('qSubject').textContent = q.subject;
+  $('qBody').innerHTML = `<div class="font-medium">${q.q}</div>`;
+  $('qFig').innerHTML = q.fig ? figBox() : '';
+  $('qOpts').innerHTML = q.opts.map((o,k) =>
+    `<div class="opt ${sel===k?'sel':''}" data-k="${k}"><span class="badge">${'ABCD'[k]}</span><span>${o}</span></div>`).join('');
+  $('qTime').textContent = fmt(S.time[q.id]);
+  typeset($('qBody')); typeset($('qOpts'));
+  renderPalette(); save();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function go(i){ if (i>=0 && i<N()) showQ(i); }
+function saveAns(){ const q = questionsData[cur]; S.q[q.id].ans = sel; }
+
+function tick(){
+  if (S.done) return;
+  const rem = Math.round((S.end - Date.now())/1000);
+  $('timer').textContent = fmtClock(rem);
+  $('timer').classList.toggle('text-red-400', rem <= 300);
+  if (rem <= 0) { submit(true); return; }
+  if (!document.hidden) {
+    const q = questionsData[cur]; S.time[q.id] = (S.time[q.id]||0) + 1;
+    $('qTime').textContent = fmt(S.time[q.id]);
+  }
+  save();
+}
+
+function counts(){
+  let c=0,w=0,u=0,nk=0;
+  questionsData.forEach(q => {
+    const s = S.q[q.id];
+    if (q.ans == null) { nk++; return; }
+    if (s.ans == null) u++; else if (s.ans === q.ans) c++; else w++;
+  });
+  return {c,w,u,nk};
+}
+function submit(auto){
+  if (S.done) return;
+  if (!auto) {
+    const k = counts(); const att = k.c + k.w;
+    if (!confirm(`Submit test?\nAnswered (scored questions): ${att}\nNot answered: ${k.u}`)) return;
+  }
+  S.done = true; S.submittedAt = Date.now(); clearInterval(timerH); save(); showResult();
+}
+
+function showResult(){
+  $('testView').classList.add('hidden'); $('resultView').classList.remove('hidden');
+  $('timer').textContent = 'Submitted';
+  renderSummary(); renderReview(); window.scrollTo({top:0});
+}
+function renderSummary(){
+  const k = counts(), total = N(), scored = total - k.nk;
+  const score = k.c*4 - (neg ? k.w : 0);
+  const acc = (k.c + k.w) ? (k.c/(k.c+k.w)*100) : 0;
+  const taken = Math.min((S.submittedAt||Date.now()) - S.start, N()*60000)/1000;
+  const attemptedQ = k.c + k.w;
+  const attTime = questionsData.reduce((sum, q) => {
+    const s = S.q[q.id];
+    return sum + ((q.ans != null && s.ans != null) ? (S.time[q.id] || 0) : 0);
+  }, 0);
+  const card = (l,v,cls='') => `<div class="rounded-xl border p-3 text-center ${cls}"><div class="text-xs text-slate-500">${l}</div><div class="text-2xl font-bold">${v}</div></div>`;
+  $('summary').innerHTML =
+    card('Score', `${score} / ${scored*4}`, 'bg-indigo-50 border-indigo-200') +
+    card('Accuracy', acc.toFixed(1)+'%', 'bg-sky-50 border-sky-200') +
+    card('Time Taken', fmt(taken), 'bg-amber-50 border-amber-200') +
+    card('Avg time / attempted Q', attemptedQ ? fmt(attTime/attemptedQ) : '0:00', 'bg-emerald-50 border-emerald-200');
+  $('keyNote').classList.toggle('hidden', k.nk === 0);
+  if (k.nk > 0) {
+    $('keyNote').textContent = `${k.nk} question(s) have no answer key set (ans: null) and are excluded from scored marks.`;
+  }
+}
+
+function outcomeOf(q){
+  const s = S.q[q.id];
+  if (q.ans == null) return 'pending';
+  if (s.ans == null) return 'unanswered';
+  return s.ans === q.ans ? 'correct' : 'wrong';
+}
+
+function renderFilters(){
+  const list = [
+    ['all','All'],
+    ['correct','Correct'],
+    ['wrong','Wrong'],
+    ['unanswered','Unanswered'],
+    ['pending','Key Pending']
+  ];
+  $('filters').innerHTML = list.map(([id,label]) =>
+    `<button data-f="${id}" class="px-2.5 py-1 rounded-full font-semibold ${filter===id?'bg-slate-900 text-white':'bg-slate-100 text-slate-700 hover:bg-slate-200'}">${label}</button>`
+  ).join('');
+}
+
+function renderReview(){
+  renderFilters();
+  const items = questionsData.filter(q => filter === 'all' || outcomeOf(q) === filter);
+  $('review').innerHTML = items.length ? items.map(q => {
+    const s = S.q[q.id];
+    const out = outcomeOf(q);
+    const tag = {
+      correct: '<span class="px-2 py-0.5 rounded bg-green-100 text-green-700 font-semibold">+4</span>',
+      wrong: `<span class="px-2 py-0.5 rounded bg-red-100 text-red-700 font-semibold">${neg ? '−1' : '0'}</span>`,
+      unanswered: '<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-semibold">Unanswered (0)</span>',
+      pending: '<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold">Key Pending</span>'
+    }[out];
+
+    const optsHtml = q.opts.map((o, k) => {
+      let cls = '';
+      if (q.ans != null && k === q.ans) cls = 'ok';
+      else if (s.ans === k && k !== q.ans) cls = 'bad';
+      else if (s.ans === k) cls = 'sel';
+      return `<div class="opt ${cls}"><span class="badge">${'ABCD'[k]}</span><span>${o}</span></div>`;
+    }).join('');
+
+    return `<div class="border rounded-xl p-4 bg-slate-50/50">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2 text-xs">
+        <div class="font-bold text-sm">Q${q.id} · <span class="text-indigo-700">${q.subject}</span></div>
+        <div class="flex items-center gap-2">
+          <span class="text-slate-500">⏱ ${fmt(S.time[q.id] || 0)}</span>
+          ${tag}
+        </div>
+      </div>
+      <div class="qt text-sm font-medium mb-2">${q.q}</div>
+      ${q.fig ? figBox() : ''}
+      <div class="space-y-1.5 mt-2">${optsHtml}</div>
+      ${q.exp ? `<div class="mt-3 text-xs sm:text-sm text-slate-700 bg-white border rounded-lg p-3"><b>Explanation:</b> <span class="qt">${q.exp}</span></div>` : ''}
+    </div>`;
+  }).join('') : `<div class="text-sm text-slate-500 py-4">No questions match this filter.</div>`;
+  typeset($('review'));
+}
+
+function initEvents(){
+  $('qOpts').addEventListener('click', e => {
+    const opt = e.target.closest('.opt');
+    if (!opt) return;
+    sel = Number(opt.dataset.k);
+    saveAns();
+    $('qOpts').querySelectorAll('.opt').forEach((el, idx) => el.classList.toggle('sel', idx === sel));
+    renderPalette();
+    save();
+  });
+
+  $('palette').addEventListener('click', e => {
+    const btn = e.target.closest('.pbtn');
+    if (btn) go(Number(btn.dataset.i));
+  });
+
+  $('btnPrev').addEventListener('click', () => go(cur - 1));
+  $('btnSaveNext').addEventListener('click', () => {
+    saveAns();
+    if (cur < N() - 1) go(cur + 1);
+    else { renderPalette(); save(); }
+  });
+  $('btnSaveMark').addEventListener('click', () => {
+    saveAns();
+    S.q[questionsData[cur].id].marked = true;
+    if (cur < N() - 1) go(cur + 1);
+    else { renderPalette(); save(); }
+  });
+  $('btnMarkNext').addEventListener('click', () => {
+    S.q[questionsData[cur].id].marked = true;
+    if (cur < N() - 1) go(cur + 1);
+    else { renderPalette(); save(); }
+  });
+  $('btnClear').addEventListener('click', () => {
+    sel = null;
+    S.q[questionsData[cur].id].ans = null;
+    S.q[questionsData[cur].id].marked = false;
+    $('qOpts').querySelectorAll('.opt').forEach(el => el.classList.remove('sel'));
+    renderPalette();
+    save();
+  });
+
+  $('btnSubmit').addEventListener('click', () => submit(false));
+  $('btnSubmitTop').addEventListener('click', () => submit(false));
+
+  $('negToggle').addEventListener('change', e => {
+    neg = e.target.checked;
+    renderSummary();
+    renderReview();
+  });
+
+  $('filters').addEventListener('click', e => {
+    const btn = e.target.closest('button[data-f]');
+    if (!btn) return;
+    filter = btn.dataset.f;
+    renderReview();
+  });
+
+  $('btnRestart').addEventListener('click', () => {
+    if (!confirm('Reset all responses and start a fresh attempt?')) return;
+    try { localStorage.removeItem(KEY); } catch(e){}
+    S = freshState();
+    cur = 0;
+    sel = null;
+    filter = 'all';
+    load();
+    $('resultView').classList.add('hidden');
+    $('testView').classList.remove('hidden');
+    clearInterval(timerH);
+    timerH = setInterval(tick, 1000);
+    tick();
+    showQ(0);
+  });
+}
+
+function boot(){
+  load();
+  const scoredCount = questionsData.filter(q => q.ans != null).length;
+  $('maxMarks').textContent = scoredCount * 4;
+  initEvents();
+  if (S.done) {
+    $('timer').textContent = 'Submitted';
+    showResult();
+  } else {
+    showQ(cur);
+    tick();
+    timerH = setInterval(tick, 1000);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', boot);
+</script>
+</body>
+</html>
