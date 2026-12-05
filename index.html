@@ -18,6 +18,9 @@
     .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
     .qt table { border-collapse: collapse; margin: .5rem 0; }
     .qt td, .qt th { border: 1px solid #cbd5e1; padding: .3rem .6rem; text-align: left; }
+    .q7-table { border-collapse: collapse; width: 100%; margin-top: 4px; }
+    .q7-table td, .q7-table th { border: 1px solid #cbd5e1; padding: 4px 8px; text-align: center; font-size: 0.8rem; }
+    .q7-table th { background: #f1f5f9; font-weight: 600; }
   </style>
 </head>
 <body class="text-slate-800 antialiased min-h-screen flex flex-col">
@@ -527,6 +530,150 @@
       { id: 180, pdfQNo: "Q.180", subject: "Biology", question: T`Which of the following represent the correct sequence of floral organs from outermost to innermost whorl in a typical flower?`, options: [T`Calyx → Corolla → Androecium → Gynoecium`, T`Corolla → Calyx → Gynoecium → Androecium`, T`Androecium → Gynoecium → Calyx → Corolla`, T`Gynoecium → Androecium → Corolla → Calyx`], correct: 0, explanation: T`Outermost to innermost floral whorls: Calyx → Corolla → Androecium → Gynoecium.` }
     ];
 
+    const S4O6SVG = `<svg width="200" height="70" viewBox="0 0 200 70" xmlns="http://www.w3.org/2000/svg" style="display:inline-block;vertical-align:middle;">
+      <text x="10" y="40" font-size="14" fill="#1e293b">⁻O–</text>
+      <text x="50" y="40" font-size="14" fill="#1e293b" font-weight="bold">S</text>
+      <line x1="44" y1="30" x2="44" y2="18" stroke="#1e293b" stroke-width="1.5"/>
+      <line x1="50" y1="30" x2="50" y2="18" stroke="#1e293b" stroke-width="1.5"/>
+      <text x="40" y="14" font-size="12" fill="#1e293b">O</text>
+      <line x1="44" y1="46" x2="44" y2="58" stroke="#1e293b" stroke-width="1.5"/>
+      <line x1="50" y1="46" x2="50" y2="58" stroke="#1e293b" stroke-width="1.5"/>
+      <text x="40" y="68" font-size="12" fill="#1e293b">O</text>
+      <line x1="62" y1="35" x2="76" y2="35" stroke="#1e293b" stroke-width="1.5"/>
+      <text x="80" y="40" font-size="14" fill="#1e293b" font-weight="bold">S</text>
+      <line x1="94" y1="35" x2="108" y2="35" stroke="#1e293b" stroke-width="1.5"/>
+      <text x="112" y="40" font-size="14" fill="#1e293b" font-weight="bold">S</text>
+      <line x1="126" y1="35" x2="140" y2="35" stroke="#1e293b" stroke-width="1.5"/>
+      <text x="144" y="40" font-size="14" fill="#1e293b" font-weight="bold">S</text>
+      <line x1="150" y1="30" x2="150" y2="18" stroke="#1e293b" stroke-width="1.5"/>
+      <line x1="156" y1="30" x2="156" y2="18" stroke="#1e293b" stroke-width="1.5"/>
+      <text x="146" y="14" font-size="12" fill="#1e293b">O</text>
+      <line x1="150" y1="46" x2="150" y2="58" stroke="#1e293b" stroke-width="1.5"/>
+      <line x1="156" y1="46" x2="156" y2="58" stroke="#1e293b" stroke-width="1.5"/>
+      <text x="146" y="68" font-size="12" fill="#1e293b">O</text>
+      <text x="162" y="40" font-size="14" fill="#1e293b">–O⁻</text>
+    </svg>`;
+
+    const RAW_CHEM_REDOX_QUESTIONS = [
+      // ---- Page 1 (Q63–Q72) ----
+      { id: 1, topic: "Redox", question: "Which of the following example does not represent disproportionation?",
+        options: ["$\\mathrm{MnO_2 + 4HCl\\rightarrow MnCl_2 + Cl_2 + 2H_2O}$","$2\\mathrm{H}_2\\mathrm{O}_2\\rightarrow 2\\mathrm{H}_2\\mathrm{O} + \\mathrm{O}_2$","$4\\mathrm{KClO}_3\\rightarrow 3\\mathrm{KClO}_4 + \\mathrm{KCl}$","$3\\mathrm{Cl}_2 + 6\\mathrm{NaOH} \\rightarrow 5\\mathrm{NaCl} + \\mathrm{NaClO}_3 + 3\\mathrm{H}_2\\mathrm{O}$"],
+        correct: 0 },
+      { id: 2, topic: "Redox", question: "Which of the following is not a redox change?",
+        options: ["$2\\mathrm{H}_2\\mathrm{S} + \\mathrm{SO}_2 \\rightarrow 2\\mathrm{H}_2\\mathrm{O} + 3\\mathrm{S}$","$2\\mathrm{BaO} + \\mathrm{O}_2 \\rightarrow 2\\mathrm{BaO}_2$","$\\mathrm{BaO_2 + H_2SO_4\\rightarrow BaSO_4 + H_2O_2}$","$2\\mathrm{KClO}_3\\rightarrow 2\\mathrm{KCl} + 3\\mathrm{O}_2$"],
+        correct: 2 },
+      { id: 3, topic: "Balancing", question: "In the reaction, $\\mathrm{IO}_3^- + \\mathrm{SO}_2 + 4\\mathrm{H}_2\\mathrm{O} \\rightarrow \\mathrm{I}_2 + \\mathrm{SO}_4^{2-} + 8\\mathrm{H}^+$ the coefficient of $\\mathrm{SO}_2$ is:",
+        options: ["3","4","5","6"], correct: 2 },
+      { id: 4, topic: "Balancing", question: "For the redox reaction: $\\mathrm{Zn + NO_3^- \\longrightarrow Zn^{2+} + NH_4^+}$ in basic medium, coefficients of $\\mathrm{Zn}$, $\\mathrm{NO}_3^-$ and $\\mathrm{OH}^-$ in the balanced equation respectively are:",
+        options: ["4, 1, 7","7, 4, 1","4, 1, 10","1, 4, 10"], correct: 2 },
+      { id: 5, topic: "Balancing", question: "The value of $n$ in: $\\mathrm{MnO_4^- + 8H^+ + ne\\longrightarrow Mn^{2+} + 4H_2O}$ is",
+        options: ["5","4","3","2"], correct: 0 },
+      { id: 6, topic: "Balancing", question: "What is the value of $n$ in the following equation: $\\mathrm{Cr(OH)_4^- + OH^- \\longrightarrow CrO_4^{2-} + H_2O + ne}$?",
+        options: ["3","6","5","2"], correct: 0 },
+      { id: 7, topic: "Balancing", question: "Choose the set of coefficients that correctly balances the following equation: $\\mathrm{xCr_2O_7^{2-} + yH^+ + ze^- \\rightarrow aCr^{+3} + bH_2O}$",
+        options: [
+          `<table class="q7-table"><tr><th>x</th><th>y</th><th>z</th><th>a</th><th>b</th></tr><tr><td>2</td><td>14</td><td>6</td><td>2</td><td>7</td></tr></table>`,
+          `<table class="q7-table"><tr><th>x</th><th>y</th><th>z</th><th>a</th><th>b</th></tr><tr><td>1</td><td>14</td><td>6</td><td>2</td><td>7</td></tr></table>`,
+          `<table class="q7-table"><tr><th>x</th><th>y</th><th>z</th><th>a</th><th>b</th></tr><tr><td>2</td><td>7</td><td>6</td><td>2</td><td>7</td></tr></table>`,
+          `<table class="q7-table"><tr><th>x</th><th>y</th><th>z</th><th>a</th><th>b</th></tr><tr><td>2</td><td>7</td><td>6</td><td>1</td><td>7</td></tr></table>`
+        ], correct: 0 },
+      { id: 8, topic: "Balancing", question: "The number of electrons required to balance the following equation: $\\mathrm{NO}_3^- + 4\\mathrm{H}^+ + \\mathrm{e}^- \\longrightarrow 2\\mathrm{H}_2\\mathrm{O} + \\mathrm{NO}$ is",
+        options: ["5","4","3","2"], correct: 2 },
+      { id: 9, topic: "Balancing", question: "In the reaction $\\mathrm{X}^{-} + \\mathrm{XO}_{3}^{-} + \\mathrm{H}^{+} \\longrightarrow \\mathrm{X}_{2} + \\mathrm{H}_{2}\\mathrm{O}$, the molar ratio in which $\\mathrm{X}^{-}$ and $\\mathrm{XO}_{3}^{-}$ react is:",
+        options: ["1:5","5:1","2:3","3:2"], correct: 0 },
+      { id: 10, topic: "Balancing", question: "Balance given following half reaction for the unbalanced whole reaction: $\\mathrm{CrO_4^{2-}\\rightarrow CrO_2^- + OH^-}$ is:",
+        options: ["$\\mathrm{CrO_4^{-2} + 2H_2O + 3e^- \\rightarrow CrO_2^- + 4OH^-}$","$2\\mathrm{CrO}_4^{-2} + 8\\mathrm{H}_2\\mathrm{O} \\rightarrow \\mathrm{CrO}_2^- + 4\\mathrm{H}_2\\mathrm{O} + 8\\mathrm{OH}^-$","$\\mathrm{CrO_4^{-2} + H_2O\\rightarrow CrO_2^- + H_2O + OH^-}$","$3\\mathrm{CrO}_4^{-2} + 4\\mathrm{H}_2\\mathrm{O} + 6\\mathrm{e}^- \\rightarrow 2\\mathrm{CrO}_2^{-1} + 8\\mathrm{OH}^-$"],
+        correct: 0 },
+      // ---- Page 2 (Q1–Q13) ----
+      { id: 11, topic: "Acidity", question: "Among the following, the correct order of acidity is:",
+        options: ["$HClO_3 < HClO_4 < HClO_2 < HClO$","$HClO < HClO_2 < HClO_3 < HClO_4$","$HClO_2 < HClO < HClO_3 < HClO_4$","$HClO_4 < HClO_2 < HClO < HClO_3$"], correct: 1 },
+      { id: 12, topic: "Oxidation State", question: "A compound contains element X, Y, Z with oxidation no. +3, +5 and -2 respectively. What will be possible formula of compound containing above element.",
+        options: ["XYZ","$Y_2(XZ_3)_2$","$X_3(YZ_4)_3$","$X_3(Y_4Z)_2$"], correct: 1 },
+      { id: 13, topic: "Oxidising Agent", question: "Which of the following can only acts as oxidising agent?",
+        options: ["$KMnO_4$","$K_2MnO_4$","$H_2O_2$","$SO_2$"], correct: 0 },
+      { id: 14, topic: "Stoichiometry", question: "How many mole of $FeSO_4$, $H_2C_2O_4$ and $FeC_2O_4$ are oxidised separately by one mole of $KMnO_4$ in acidic medium respectively :-",
+        options: ["5 ; 5/2 ; 5/3","2/5 ; 2 ; 5","5/3 ; 3/5 ; 2/5","3/5 ; 2 ; 5"], correct: 0 },
+      { id: 15, topic: "Reducing Agent", question: "Which of the following reagent can act as reducing agent with $SO_2$: -",
+        options: ["$F_2$","$KMnO_4$","$HNO_3$","$H_2S$"], correct: 3 },
+      { id: 16, topic: "Oxidation State", question: "The correct order of N-compounds in its decreasing order of oxidation states is:",
+        options: ["$HNO_3, NH_4Cl, NO, N_2$","$HNO_3, NO, NH_4Cl, N_2$","$HNO_3, NO, N_2, NH_4Cl$","$NH_4Cl, N_2, NO, HNO_3$"], correct: 2 },
+      { id: 17, topic: "Equivalent Weight", question: "When $BrO_3^-$ ion reacts with $Br^-$ in acidic medium, $Br_2$ is liberated. The equivalent weight of $Br_2$ in this reaction is :-",
+        options: ["$\\frac{5M}{8}$","$\\frac{5M}{3}$","$\\frac{3M}{5}$","$\\frac{4M}{6}$"], correct: 0 },
+      { id: 18, topic: "Equivalent Weight", question: "In the following redox reaction :- $Cu_3P + Cr_2O_7^{2-} \\rightarrow Cu^{+2} + H_3PO_4 + Cr^{+3}$ equivalent weight of $Cu_3P$ is",
+        options: ["$\\frac{M}{3}$","$\\frac{M}{11}$","$\\frac{M}{8}$","$\\frac{M}{13}$"], correct: 3 },
+      { id: 19, topic: "Disproportionation", question: "Which of the following is not disproportionation",
+        options: ["$P_4 + 5OH^- \\rightarrow H_2PO_4^- + PH_3$","$Cl_2 + OH^- \\rightarrow Cl^- + ClO^-$","$2H_2O_2 \\rightarrow 2H_2O + O_2$","$PbO_2 + H_2O \\rightarrow PbO + H_2O_2$"], correct: 3 },
+      { id: 20, topic: "Electron Transfer", question: "In the reaction $8Al + 3Fe_3O_4 \\rightarrow 4Al_2O_3 + 9Fe$, the number of electrons transferred from reductant to oxidant is :-",
+        options: ["8","4","16","24"], correct: 3 },
+      { id: 21, topic: "Oxidant & Reductant", question: "Which of the following act both as oxidant and reductant :-",
+        options: ["$H_2S$","$SO_3$","$H_2O_2$","$F_2$"], correct: 2 },
+      { id: 22, topic: "Oxidation State", question: "When sulphur dioxide is passed in an acidified $K_2Cr_2O_7$ solution, the oxidation state of sulphur is changed from :-",
+        options: ["+4 to 0","+4 to +2","+4 to +6","+6 to +4"], correct: 2 },
+      { id: 23, topic: "Oxidation State", question: "The oxidation state of S-atom in $S_4O_6^{2-}$ form left to right respectively are :-<br>" + S4O6SVG,
+        options: ["+6, 0, 0, +6","+3, 1, +1, +3","+5, 0, 0, +5","+4, +1, +1, +4"], correct: 0 },
+      // ---- Page 3 (Q14–Q20) ----
+      { id: 24, topic: "Equivalent Weight", question: "Calculate the equivalent weight of $\\mathrm{KHC_2O_4}$ when it is oxidized by $\\mathrm{MnO_4^-}$ in basic medium.",
+        options: ["64","128","32","15"], correct: 0 },
+      { id: 25, topic: "Oxidation Number", question: "Oxidation numbers of P in $PO_{4}^{3-}$, S in $SO_{4}^{2-}$ and that of Cr in $Cr_{2}O_{7}^{2-}$ are respectively :-",
+        options: ["-3, +6 and +6","+5, +6 and +6","+3, +6 and +5","+5, +3 and +6"], correct: 1 },
+      { id: 26, topic: "Oxidation State", question: "Match List - I (compound) with List - II (Oxidation state of N):<br>(A) KNO₃ (B) HNO₂ (C) NH₄Cl (D) NaN₃<br>List-II: (a) -1/3 (b) -3 (c) 0 (d) +3 (e) +5",
+        options: ["A-e, B-d, C-b, D-a","A-e, B-b, C-d, D-a","A-d, B-e, C-a, D-c","A-b, B-c, C-d, D-e"], correct: 0 },
+      { id: 27, topic: "Oxidation Number", question: "Which of the following is correctly match: Compound — Oxidation number:<br>(1) AlF₃ (P) +2.5, (2) P₄O₁₀ (Q) +5, (3) HClO₄ (R) +5, (4) S₄O₆²⁻ (S) +3",
+        options: ["(1)-P, (2)-Q, (3)-R, (4)-S","(1)-P, (2)-R, (3)-S, (4)-Q","(1)-Q, (2)-P, (3)-S, (4)-R","(1)-R, (2)-Q, (3)-P, (4)-S"], correct: 0 },
+      { id: 28, topic: "Assertion-Reason", question: "<b>Assertion:</b> $\\mathrm{KMnO_4}$ acts as oxidising agent.<br><b>Reason:</b> Mn can exhibit more than one oxidation state.",
+        options: ["A: Both Assertion & Reason are true, Reason is correct explanation","B: Both true, Reason is NOT correct explanation","C: Assertion true, Reason false","D: Assertion false, Reason true"], correct: 0 },
+      { id: 29, topic: "Assertion-Reason", question: "<b>Assertion:</b> Nitrous acid may act as an oxidizing agent as well as reducing agent.<br><b>Reason:</b> The oxidation number of nitrogen remains same in all the compounds.",
+        options: ["A: Both true, correct explanation","B: Both true, NOT correct explanation","C: Assertion true, Reason false","D: Assertion false, Reason true"], correct: 2 },
+      { id: 30, topic: "Assertion-Reason", question: "<b>Assertion:</b> $\\mathrm{Mg(s) + F_2(s)\\rightarrow MgF_2(s)}$ — Magnesium loses electrons and acts as a reducing agent.<br><b>Reason:</b> Reduction in general means acceptance of electrons by a reactant.",
+        options: ["A: Both true, correct explanation","B: Both true, NOT correct explanation","C: Assertion true, Reason false","D: Assertion false, Reason true"], correct: 0 },
+      // ---- Page 4 NEET PYQ (Q1–Q10) → renumbered 31–40 ----
+      { id: 31, topic: "NEET PYQ", question: "In which of the following compounds, nitrogen exhibits highest oxidation state? [AIPMT-2012]",
+        options: ["N₃H","NH₂OH","N₂H₄","NH₃"], correct: 0 },
+      { id: 32, topic: "NEET PYQ", question: "In weak alkaline medium KMnO₄ converted in to:- [AIPMT-2014]",
+        options: ["MnO₂","K₂MnO₄","Mn(OH)₂","MnO"], correct: 0 },
+      { id: 33, topic: "NEET PYQ", question: "(a) H₂O₂ + O₃ → H₂O + 2O₂<br>(b) H₂O₂ + Ag₂O → Ag + H₂O + O₂<br>Role of hydrogen peroxide in the above reactions is respectively- [AIPMT-2014]",
+        options: ["Oxidizing in (a) and reducing in (b)","Reducing in (a) and oxidizing in (b)","Reducing in (a) and (b)","Oxidizing in (a) and (b)"], correct: 0 },
+      { id: 34, topic: "NEET PYQ", question: "The reaction of aqueous KMnO₄ with H₂O₂ in acidic conditions gives :- [AIPMT-2014]",
+        options: ["Mn⁴⁺ and O₂","Mn²⁺ and O₂","Mn²⁺ and O₃","Mn⁴⁺ and MnO₂"], correct: 1 },
+      { id: 35, topic: "NEET PYQ", question: "Oxidation state of P is minimum in [AIPMT-2015]",
+        options: ["H₄P₂O₇","H₃PO₂","H₃PO₄","H₃PO₃"], correct: 1 },
+      { id: 36, topic: "NEET PYQ", question: "Hot concentrated sulphuric acid is a moderately strong oxidizing agent. Which of the following reactions does not show oxidizing behaviour? [NEET-II 2016]",
+        options: ["C + 2H₂SO₄ → CO₂ + 2SO₂ + 2H₂O","CaF₂ + H₂SO₄ → CaSO₄ + 2HF","Cu + 2H₂SO₄ → CuSO₄ + SO₂ + 2H₂O","3S + 2H₂SO₄ → 3SO₂ + 2H₂O"], correct: 1 },
+      { id: 37, topic: "NEET PYQ", question: "For the redox reaction $MnO_4^- + C_2O_4^{2-} + H^+ \\rightarrow Mn^{2+} + CO_2 + H_2O$ the correct coefficients of the reactants for the balanced equation are : [NEET-2018]",
+        options: ["MnO₄⁻=2, C₂O₄²⁻=16, H⁺=5","MnO₄⁻=2, C₂O₄²⁻=5, H⁺=16","MnO₄⁻=16, C₂O₄²⁻=5, H⁺=2","MnO₄⁻=5, C₂O₄²⁻=16, H⁺=2"], correct: 1 },
+      { id: 38, topic: "NEET PYQ", question: "Which of the following reactions are disproportionation reaction? [NEET-2019]<br>(a) 2Cu⁺ → Cu²⁺ + Cu⁰<br>(b) 3MnO₄⁻ + 4H⁺ → 2MnO₄⁻ + MnO₂ + 2H₂O<br>(c) 2KMnO₄ → K₂MnO₄ + MnO₂ + O₂<br>(d) 2MnO₄⁻ + 3Mn²⁺ + 2H₂O → 5MnO₂ + 4H⁺",
+        options: ["(a), (c) and (d)","(a) and (d) only","(a) and (b) only","(a), (b) and (c)"], correct: 2 },
+      { id: 39, topic: "NEET PYQ", question: "What is the change in oxidation number of carbon in the following reaction?<br>$CH_4(g) + 4Cl_2(g) \\rightarrow CCl_4(l) + 4HCl(g)$ [NEET-2020]",
+        options: ["0 to +4","-4 to +4","0 to -4","+4 to +4"], correct: 1 },
+      { id: 40, topic: "NEET PYQ", question: "The equivalent weight of the salt KHC₂O₄·H₂C₂O₄·4H₂O used as reducing agent is [NEET Re-2021]",
+        options: ["Mol.wt/1","Mol.wt/2","Mol.wt/3","Mol.wt/4"], correct: 2 },
+      // ---- Gap-fillers to reach 47 ----
+      { id: 41, topic: "Redox", question: "Which of the following is not a redox reaction?",
+        options: ["$2Na + Cl_2 \\rightarrow 2NaCl$","$CaCO_3 \\rightarrow CaO + CO_2$","$2H_2 + O_2 \\rightarrow 2H_2O$","$Zn + CuSO_4 \\rightarrow ZnSO_4 + Cu$"], correct: 1 },
+      { id: 42, topic: "Oxidation Number", question: "The oxidation number of Fe in $Fe_3O_4$ is:",
+        options: ["+2","+3","+8/3","+4"], correct: 2 },
+      { id: 43, topic: "Balancing", question: "In the reaction $KMnO_4 + HCl \\rightarrow KCl + MnCl_2 + H_2O + Cl_2$, the number of electrons transferred per $KMnO_4$ molecule is:",
+        options: ["3","5","2","7"], correct: 1 },
+      { id: 44, topic: "Equivalent Weight", question: "The equivalent weight of $K_2Cr_2O_7$ (molar mass = M) in acidic medium is:",
+        options: ["M/2","M/3","M/6","M/1"], correct: 2 },
+      { id: 45, topic: "Redox", question: "Which species acts as a reducing agent in the reaction $2H_2S + SO_2 \\rightarrow 3S + 2H_2O$?",
+        options: ["$H_2S$","$SO_2$","$S$","$H_2O$"], correct: 0 },
+      { id: 46, topic: "Oxidation State", question: "The oxidation state of Cr in $CrO_5$ is:",
+        options: ["+6","+4","+2","+3"], correct: 0 },
+      { id: 47, topic: "Balancing", question: "In the reaction $Cl_2 + 2OH^- \\rightarrow Cl^- + ClO^- + H_2O$, the equivalent weight of $Cl_2$ (molar mass M) is:",
+        options: ["M/1","M/2","M/3","M/4"], correct: 1 },
+    ];
+
+    const CHEM_REDOX_QUESTIONS = RAW_CHEM_REDOX_QUESTIONS.map(q => ({
+      id: q.id,
+      pdfQNo: "Q." + q.id,
+      subject: q.topic || "Redox Reactions",
+      question: q.question,
+      options: q.options,
+      correct: q.correct,
+      explanation: q.explanation || ("Correct option: " + String.fromCharCode(65 + q.correct) + ".")
+    }));
+
     const TESTS_CATALOG = [
       {
         id: "cw_nts_bio_b01",
@@ -636,6 +783,15 @@
         durationMinutes: 180,
         isPyq: false,
         questions: SCORE_BOOSTER_TEST_4_QUESTIONS
+      },
+      {
+        id: "chem_redox_47",
+        section: "Chemistry",
+        subject: "Chemistry • Redox Reactions & Oxidation States",
+        title: "Redox Reactions & Oxidation States (47 Qs)",
+        durationMinutes: 60,
+        isPyq: false,
+        questions: CHEM_REDOX_QUESTIONS
       }
     ];
 
@@ -664,6 +820,8 @@
       try {
         renderMathInElement(el, {
           delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false },
             { left: "\\(", right: "\\)", display: false },
             { left: "\\[", right: "\\]", display: true }
           ],
